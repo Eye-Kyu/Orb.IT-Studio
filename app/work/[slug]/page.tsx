@@ -8,7 +8,7 @@ import JsonLd from "@/components/ui/json-ld";
 import { breadcrumbSchema, caseStudySchema } from "@/lib/seo";
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
@@ -17,8 +17,9 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const c = getCaseStudy(params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const c = getCaseStudy(slug);
   if (!c) return {};
   return {
     title: `${c.client} Case Study — ${c.sector}`,
@@ -37,8 +38,9 @@ function Label({ children }: { children: React.ReactNode }) {
   return <p className="text-[10px] tracking-[0.25em] uppercase opacity-40 mb-4 lg:text-[13px]">{children}</p>;
 }
 
-export default function CaseStudyPage({ params }: PageProps) {
-  const c = getCaseStudy(params.slug);
+export default async function CaseStudyPage({ params }: PageProps) {
+  const { slug } = await params;
+  const c = getCaseStudy(slug);
   if (!c) notFound();
   const next = getNextCaseStudy(c.slug);
   const serviceNames = c.services

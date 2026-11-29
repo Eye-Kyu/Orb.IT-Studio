@@ -11,15 +11,16 @@ import JsonLd from "@/components/ui/json-ld";
 import { breadcrumbSchema, serviceSchema, titleCase } from "@/lib/seo";
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const service = getServiceBySlug(params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
   if (!service) return {};
 
   const name = titleCase(service.title);
@@ -37,8 +38,9 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
-export default function ServicePage({ params }: PageProps) {
-  const service = getServiceBySlug(params.slug);
+export default async function ServicePage({ params }: PageProps) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
   if (!service) notFound();
 
   const related = getRelatedServices(service.slug, 3);
