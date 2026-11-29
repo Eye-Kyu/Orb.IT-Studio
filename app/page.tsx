@@ -10,6 +10,7 @@ import { HoverImageLinks } from "@/components/ui/service";
 import Landingpage from "@/components/ui/hero";
 import MagneticTestimonials from "@/components/ui/testimoni";
 import FeaturedWork from "@/components/ui/featured-work";
+import BookCall from "@/components/ui/book-call";
 
 export const metadata: Metadata = {
   alternates: {
@@ -68,6 +69,8 @@ export default function Home() {
           <Miniservices href="/work">Browse the work</Miniservices>
           <Miniservices href="/contact">Build your brief →</Miniservices>
         </div>
+        <p className="text-sm opacity-70 lg:text-base">Rather talk it through?</p>
+        <BookCall />
       </section>
     </main>
   );

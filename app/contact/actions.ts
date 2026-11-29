@@ -65,6 +65,11 @@ export async function submitContactForm(
   const budget = (BUDGET_OPTIONS as readonly string[]).includes(rawBudget) ? rawBudget : "";
   const timeline = (TIMELINE_OPTIONS as readonly string[]).includes(rawTimeline) ? rawTimeline : "";
   const services = sanitizeServices(field(formData, "services").split(","));
+  const prefersCall = field(formData, "call") === "yes";
+  // IANA zone from the browser, e.g. "Europe/London". Strictly validated so
+  // nothing free-form reaches the email.
+  const rawTz = field(formData, "tz");
+  const tz = /^[A-Za-z]+(?:\/[A-Za-z0-9_+-]+){1,2}$/.test(rawTz) && rawTz.length <= 64 ? rawTz : "";
 
   if (!name || !email || !message) {
     return { success: false, error: "Please fill in all required fields." };
@@ -115,6 +120,8 @@ export async function submitContactForm(
         `Budget: ${budget || "—"}`,
         `Timeline: ${timeline || "—"}`,
         `Referral: ${referral || "—"}`,
+        `Prefers a call: ${prefersCall ? "Yes" : "No"}`,
+        `Time zone: ${tz || "—"}`,
         `Indicative delivery: ${formatWeeks(estimate.weeks)}`,
         `Fit: ${estimate.fit}`,
         "",

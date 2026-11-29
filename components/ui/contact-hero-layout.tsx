@@ -4,12 +4,10 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import ContactForm from "./contact-form";
 import NairobiClock from "./nairobi-clock";
+import TimezoneOverlap from "./timezone-overlap";
+import BookCall from "./book-call";
 
 const HERO_LINES = ["KARIBU.", "SAY HELLO."];
-
-// Set NEXT_PUBLIC_CAL_URL (e.g. https://cal.com/studiomizan/intro) to show a
-// "book a call" button for people who'd rather talk than type.
-const CAL_URL = process.env.NEXT_PUBLIC_CAL_URL;
 
 function splitChars(text: string) {
   return text.split("").map((char, i) => (
@@ -148,21 +146,26 @@ export default function ContactHeroAndLayout() {
             <NairobiClock />
           </div>
 
-          {CAL_URL && (
-            <div className="ch-info-item flex flex-col gap-3">
-              <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 lg:text-[13px]">
-                Rather talk?
-              </p>
-              <a
-                href={CAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 w-fit text-xs tracking-[0.22em] uppercase bg-[#EAB308] text-black px-5 py-3 hover:bg-yellow-400 transition-colors lg:text-sm"
-              >
-                Book a 20-min call <span aria-hidden>↗</span>
-              </a>
-            </div>
-          )}
+          {/* your time vs ours */}
+          <div className="ch-info-item flex flex-col gap-1">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 mb-2 lg:text-[13px]">
+              Your Time &amp; Ours
+            </p>
+            <TimezoneOverlap />
+            <Link
+              href="/working-with-us"
+              className="mt-3 text-xs tracking-[0.18em] uppercase border-b border-foreground/30 pb-1 w-fit hover:border-[#EAB308] hover:text-[var(--accent-text)] transition-colors lg:text-sm"
+            >
+              How we work with teams abroad →
+            </Link>
+          </div>
+
+          <div className="ch-info-item flex flex-col gap-3">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 lg:text-[13px]">
+              Rather talk?
+            </p>
+            <BookCall />
+          </div>
 
           {/* what happens next */}
           <div className="ch-info-item flex flex-col gap-4">

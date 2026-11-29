@@ -61,11 +61,14 @@ export default function ContactForm() {
   // Pre-select services from ?services=a,b (links from the solutions pages).
   // Read after mount rather than with useSearchParams, so the form renders on
   // the server and the page doesn't jump when it hydrates.
+  const [prefersCall, setPrefersCall] = useState(false);
+  const [tz, setTz] = useState("");
   useEffect(() => {
-    const pre = sanitizeServices(
-      new URLSearchParams(window.location.search).get("services")?.split(",") ?? []
-    );
+    const params = new URLSearchParams(window.location.search);
+    const pre = sanitizeServices(params.get("services")?.split(",") ?? []);
     if (pre.length) setSelected(new Set(pre));
+    if (params.get("call") === "1") setPrefersCall(true);
+    setTz(Intl.DateTimeFormat().resolvedOptions().timeZone ?? "");
   }, []);
   const formRef = useRef<HTMLDivElement>(null);
   const [isPending, setIsPending] = useState(false);
@@ -134,7 +137,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div ref={formRef}>
+    <div ref={formRef} id="brief" className="scroll-mt-28">
       <form
         onSubmit={handleSubmit}
         className="relative flex flex-col gap-10"
@@ -145,6 +148,7 @@ export default function ContactForm() {
           <label htmlFor="website">Website</label>
           <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
+        <input type="hidden" name="tz" value={tz} />
         {/* row 1: name + email */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
           <div className="cf-field">
@@ -246,7 +250,7 @@ export default function ContactForm() {
           >
             Budget Range
           </label>
-          <div style={{ borderBottom: "1px solid #444" }}>
+          <div style={{ borderBottom: "1px solid hsl(var(--foreground) / 0.45)" }}>
             <select
               id="budget"
               name="budget"
@@ -275,7 +279,7 @@ export default function ContactForm() {
           >
             Timeline
           </label>
-          <div style={{ borderBottom: "1px solid #444" }}>
+          <div style={{ borderBottom: "1px solid hsl(var(--foreground) / 0.45)" }}>
             <select
               id="timeline"
               name="timeline"
@@ -316,7 +320,28 @@ export default function ContactForm() {
           </FloatingLabel>
         </div>
 
+        {/* call preference */}
+        <div className="cf-field">
+          <label htmlFor="call" className="inline-flex items-center gap-3 text-sm lg:text-base">
+            <input
+              id="call"
+              name="call"
+              type="checkbox"
+              value="yes"
+              checked={prefersCall}
+              onChange={(e) => setPrefersCall(e.target.checked)}
+              disabled={isPending}
+              className="h-5 w-5 accent-[#EAB308]"
+            />
+            I&apos;d rather talk it through on a call
+          </label>
+          <p className="text-xs opacity-70 mt-2 pl-8 lg:text-sm">
+            We&apos;ll suggest times that suit your time zone.
+          </p>
+        </div>
+
         {/* error */}
+        <div aria-live="polite" role="status">
         <AnimatePresence>
           {state?.error && (
             <motion.p
@@ -329,6 +354,7 @@ export default function ContactForm() {
             </motion.p>
           )}
         </AnimatePresence>
+        </div>
 
         {/* submit */}
         <div className="cf-field">
