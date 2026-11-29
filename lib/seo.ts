@@ -134,7 +134,9 @@ export function caseStudySchema(c: CaseStudy) {
     creator: { "@id": ORG_ID },
     about: c.sector,
     keywords: c.stack.join(", "),
-    ...(c.image ? { image: `${SITE.url}${c.image}` } : {}),
+    ...(c.image || c.gallery?.[0]
+      ? { image: [c.image, ...(c.gallery ?? []).map((g) => g.src)].filter(Boolean).map((src) => `${SITE.url}${src}`) }
+      : {}),
     ...(c.liveUrl ? { sameAs: c.liveUrl } : {}),
   };
 }

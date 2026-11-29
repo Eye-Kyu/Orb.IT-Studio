@@ -49,17 +49,23 @@ export default function WorkCard({ study, index }: { study: CaseStudy; index: nu
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-foreground/5">
         <WorkCover study={study} priority={index < 2} />
         <span className="absolute top-3 left-3 text-[10px] tracking-[0.22em] uppercase bg-white/90 text-[#171717] px-2.5 py-1 rounded-full backdrop-blur-sm z-10 lg:text-[13px]">
-          {study.sector}
+          {study.kind === "product" ? `Studio product · ${study.sector}` : study.sector}
         </span>
       </div>
       <div className="flex items-start justify-between gap-6">
         <div>
-          <p className="text-[10px] tracking-[0.22em] uppercase opacity-40 mb-1 lg:text-[13px]">
+          <p className="text-[10px] tracking-[0.22em] uppercase opacity-60 mb-1 lg:text-[13px]">
             {String(index + 1).padStart(2, "0")} · {study.client}
           </p>
-          <h3 className="text-xl lg:text-2xl leading-tight group-hover:text-[#EAB308] transition-colors duration-200">
+          <h3 className="text-xl lg:text-2xl leading-tight group-hover:text-[var(--accent-text)] transition-colors duration-200">
             {study.title}
           </h3>
+          {study.reach && (
+            <p className="mt-2 text-xs tracking-[0.18em] uppercase opacity-70 lg:text-sm">
+              <span aria-hidden>↗ </span>
+              {study.reach}
+            </p>
+          )}
         </div>
         <span
           aria-hidden
