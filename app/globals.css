@@ -29,17 +29,20 @@
 @font-face {
   font-display: swap;
   font-family: Outfit;
-  src: url(./fonts/Outfit_Complete/Fonts/OTF/Outfit-Thin.otf);
+  src: url(./fonts/Outfit_Complete/Fonts/WEB/fonts/Outfit-Thin.woff2) format("woff2"),
+    url(./fonts/Outfit_Complete/Fonts/OTF/Outfit-Thin.otf) format("opentype");
 }
 @font-face {
   font-display: swap;
   font-family: paragraphs;
-  src: url(./fonts/Melodrama_Complete/Fonts/OTF/Melodrama-Light.otf);
+  src: url(./fonts/Melodrama_Complete/Fonts/WEB/fonts/Melodrama-Light.woff2) format("woff2"),
+    url(./fonts/Melodrama_Complete/Fonts/OTF/Melodrama-Light.otf) format("opentype");
 }
 @font-face {
   font-display: swap;
   font-family: Satoshi;
-  src: url(./fonts/Satoshi_Complete/Satoshi_Complete/Fonts/OTF/Satoshi-Light.otf);
+  src: url(./fonts/Satoshi_Complete/Satoshi_Complete/Fonts/WEB/fonts/Satoshi-Light.woff2) format("woff2"),
+    url(./fonts/Satoshi_Complete/Satoshi_Complete/Fonts/OTF/Satoshi-Light.otf) format("opentype");
 }
 @font-face {
   font-display: swap;

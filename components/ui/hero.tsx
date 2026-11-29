@@ -37,15 +37,23 @@ export default function Landingpage({ lines }: LandingpageProps) {
     const mount = heroRef.current;
     if (!mount) return;
 
-    // Three.js is loaded on demand so it never blocks first paint.
+    // Three.js is loaded on demand, and only once the browser is idle, so it
+    // never competes with the first paint or hydration (LCP / TBT).
     let disposed = false;
     let cleanup: (() => void) | undefined;
-    import("three").then((THREE) => {
-      if (disposed) return;
-      cleanup = initScene(THREE, mount);
-    });
+    const start = () => {
+      import("three").then((THREE) => {
+        if (disposed) return;
+        cleanup = initScene(THREE, mount);
+      });
+    };
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(start, { timeout: 2000 })
+      : window.setTimeout(start, 600);
     return () => {
       disposed = true;
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       cleanup?.();
     };
   }, []);

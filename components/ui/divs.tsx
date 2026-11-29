@@ -136,7 +136,7 @@ export default function Madividi({ heading, children }: Divisions) {
         />
         <Image
           className="gallery-card"
-          src="/static/web-dev.png"
+          src="/static/web-dev.webp"
           alt="Web Dev"
           width={250}
           height={770}
