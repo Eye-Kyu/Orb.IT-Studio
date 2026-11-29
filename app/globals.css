@@ -405,3 +405,11 @@ html {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+/* Custom cursor (components/ui/cursor.tsx adds .custom-cursor on fine-pointer
+   devices). Hide the native cursor everywhere — links, buttons, selects and
+   inputs included — so the custom one is the only pointer on screen. */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
