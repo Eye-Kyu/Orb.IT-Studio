@@ -65,7 +65,14 @@ export default function Landingpage({ lines }: LandingpageProps) {
       antialias: false,
       powerPreference: "low-power",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // The gradient is soft, so render fewer pixels than the screen has: 1.5x
+    // max on desktop, 1x on touch devices (was 2x everywhere). The shader's
+    // grain still uses the full-resolution value (see setSize), so the look
+    // is unchanged while the GPU shades a fraction of the pixels.
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const lowPower = coarse || (navigator.hardwareConcurrency ?? 8) <= 4;
+    const designRatio = Math.min(window.devicePixelRatio, 2);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, coarse ? 1 : 1.5));
     renderer.setClearColor(0x000000, 0);
 
     // Pin the canvas behind the text overlay; prevent it from blocking pointer events.
@@ -117,7 +124,16 @@ export default function Landingpage({ lines }: LandingpageProps) {
       trail.push({ x: pt.x, y: pt.y, age: 0, force, vx: dx / d, vy: dy / d });
     };
 
+    // Once the trail has faded, the canvas is plain black: clear it once and
+    // then skip the redraw and the GPU texture upload until the pointer moves.
+    let idle = false;
     const updateTouch = () => {
+      if (trail.length === 0) {
+        if (idle) return;
+        idle = true;
+      } else {
+        idle = false;
+      }
       tCtx.fillStyle = "black";
       tCtx.fillRect(0, 0, TOUCH_SIZE, TOUCH_SIZE);
 
@@ -206,10 +222,9 @@ export default function Landingpage({ lines }: LandingpageProps) {
       const vs = getViewSize();
       mesh.geometry.dispose();
       mesh.geometry = new THREE.PlaneGeometry(vs.width, vs.height);
-      uniforms.uResolution.value.set(
-        w * renderer.getPixelRatio(),
-        h * renderer.getPixelRatio()
-      );
+      // Keep the design resolution here (not the reduced render resolution)
+      // so the grain pattern keeps its original scale.
+      uniforms.uResolution.value.set(w * designRatio, h * designRatio);
     };
     setSize();
 
@@ -217,19 +232,46 @@ export default function Landingpage({ lines }: LandingpageProps) {
     ro.observe(mount);
 
     // ── Animation loop ────────────────────────────────────────────────────────
+    // Runs only while the hero is on screen and the tab is visible; touch and
+    // low-power devices draw at 30 fps (the gradient moves slowly, so it
+    // looks the same).
     let lastTime = performance.now();
     let rafId = 0;
+    let running = false;
+    let onScreen = true;
+    const minFrameMs = lowPower ? 1000 / 30 - 1 : 0;
 
     const tick = () => {
       rafId = requestAnimationFrame(tick);
-      const now   = performance.now();
+      const now = performance.now();
+      if (now - lastTime < minFrameMs) return;
       const delta = Math.min((now - lastTime) / 1000, 0.1); // seconds, capped at 100ms
       lastTime = now;
       uniforms.uTime.value += delta;
       updateTouch();
       renderer.render(scene, camera);
     };
-    rafId = requestAnimationFrame(tick);
+    const play = () => {
+      if (running || !onScreen || document.hidden) return;
+      running = true;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    };
+    const pause = () => {
+      running = false;
+      cancelAnimationFrame(rafId);
+    };
+    renderer.render(scene, camera); // first frame straight away
+    play();
+
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) play();
+      else pause();
+    });
+    io.observe(mount);
+    const onVisibility = () => (document.hidden ? pause() : play());
+    document.addEventListener("visibilitychange", onVisibility);
 
     // ── Mouse / touch ─────────────────────────────────────────────────────────
     const onPointerMove = (e: PointerEvent) => {
@@ -239,7 +281,9 @@ export default function Landingpage({ lines }: LandingpageProps) {
 
     // ── Cleanup ───────────────────────────────────────────────────────────────
     return () => {
-      cancelAnimationFrame(rafId);
+      pause();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onPointerMove);
       ro.disconnect();
       if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
@@ -269,6 +313,8 @@ export default function Landingpage({ lines }: LandingpageProps) {
   // ── GSAP 3-D tilt + parallax drift ───────────────────────────────────────
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Tilt follows a mouse; touch screens have nothing to follow.
+    if (!window.matchMedia("(hover: hover)").matches) return;
 
     const container = containerRef.current;
     const heading   = headingRef.current;
@@ -285,27 +331,41 @@ export default function Landingpage({ lines }: LandingpageProps) {
     const smooth = { x: 0, y: 0 };
     const LERP   = 0.07;
 
-    const onMove = (e: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
-      target.x = Math.max(-1, Math.min(1, (e.clientX - (rect.left + rect.width  * 0.5)) / (rect.width  * 0.5)));
-      target.y = Math.max(-1, Math.min(1, (e.clientY - (rect.top  + rect.height * 0.5)) / (rect.height * 0.5)));
-    };
+    // Measure the container once (and on scroll/resize) instead of on every
+    // pointer move, which forced a layout each time.
+    let rect = container.getBoundingClientRect();
+    const measure = () => { rect = container.getBoundingClientRect(); };
 
+    // The ticker only runs while the tilt is moving toward the pointer; it
+    // stops once settled, so an idle page does no per-frame work.
+    let ticking = false;
     const tick = () => {
       smooth.x += (target.x - smooth.x) * LERP;
       smooth.y += (target.y - smooth.y) * LERP;
+      const settled = Math.abs(target.x - smooth.x) < 0.001 && Math.abs(target.y - smooth.y) < 0.001;
+      if (settled) { smooth.x = target.x; smooth.y = target.y; }
       tiltX(-smooth.y * 7);
       tiltY( smooth.x * 9);
       shiftX( smooth.x * 10);
       shiftY( smooth.y *  6);
+      if (settled) { gsap.ticker.remove(tick); ticking = false; }
     };
 
-    gsap.ticker.add(tick);
+    const onMove = (e: PointerEvent) => {
+      target.x = Math.max(-1, Math.min(1, (e.clientX - (rect.left + rect.width  * 0.5)) / (rect.width  * 0.5)));
+      target.y = Math.max(-1, Math.min(1, (e.clientY - (rect.top  + rect.height * 0.5)) / (rect.height * 0.5)));
+      if (!ticking) { ticking = true; gsap.ticker.add(tick); }
+    };
+
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
 
     return () => {
       gsap.ticker.remove(tick);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
       gsap.set(container, { rotateX: 0, rotateY: 0, clearProps: "transformPerspective" });
       gsap.set(heading,   { x: 0, y: 0 });
     };
