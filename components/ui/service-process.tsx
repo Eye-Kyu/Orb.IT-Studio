@@ -59,7 +59,7 @@ export default function ServiceProcessSection({ steps }: ServiceProcessProps) {
 
   return (
     <section ref={containerRef} className="px-4 lg:px-14 py-16 lg:py-24">
-      <p className="sp-section-label text-xs tracking-[0.25em] uppercase opacity-40 mb-10 lg:text-sm">
+      <p className="sp-section-label text-xs tracking-[0.25em] uppercase opacity-60 mb-10 lg:text-sm">
         Our Process
       </p>
 
@@ -71,7 +71,7 @@ export default function ServiceProcessSection({ steps }: ServiceProcessProps) {
             className="process-step border-r border-foreground/10 last:border-r-0 pt-8 pr-8 pb-6"
           >
             <span
-              className="block text-[4rem] leading-none opacity-[0.07] mb-4"
+              aria-hidden className="block text-[4rem] leading-none opacity-[0.07] mb-4"
               style={{ fontFamily: "borish" }}
             >
               {String(step.step).padStart(2, "0")}
@@ -82,7 +82,7 @@ export default function ServiceProcessSection({ steps }: ServiceProcessProps) {
             >
               {step.heading}
             </h4>
-            <p className="text-sm opacity-55 leading-relaxed lg:text-base">{step.body}</p>
+            <p className="text-sm opacity-70 leading-relaxed lg:text-base">{step.body}</p>
           </div>
         ))}
       </div>
@@ -92,7 +92,7 @@ export default function ServiceProcessSection({ steps }: ServiceProcessProps) {
         {steps.map((step) => (
           <div key={step.step} className="process-step py-7 flex gap-6">
             <span
-              className="text-[2.5rem] leading-none opacity-[0.1] flex-shrink-0 w-12"
+              aria-hidden className="text-[2.5rem] leading-none opacity-[0.1] flex-shrink-0 w-12"
               style={{ fontFamily: "borish" }}
             >
               {String(step.step).padStart(2, "0")}
@@ -104,7 +104,7 @@ export default function ServiceProcessSection({ steps }: ServiceProcessProps) {
               >
                 {step.heading}
               </h4>
-              <p className="text-sm opacity-55 leading-relaxed lg:text-base">{step.body}</p>
+              <p className="text-sm opacity-70 leading-relaxed lg:text-base">{step.body}</p>
             </div>
           </div>
         ))}

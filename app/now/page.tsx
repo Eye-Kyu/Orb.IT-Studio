@@ -78,7 +78,7 @@ export default async function NowPage() {
   return (
     <main id="main" className="w-full overflow-x-hidden">
       <section className="px-4 lg:px-14 pt-28 lg:pt-36 pb-12">
-        <p className="text-[10px] tracking-[0.25em] uppercase opacity-40 mb-6 lg:text-[13px]">Studio Mizani / Now</p>
+        <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 mb-6 lg:text-[13px]">Studio Mizani / Now</p>
         <h1 className="text-[clamp(3.5rem,12vw,150px)] leading-[0.9] tracking-tight" style={{ fontFamily: "borish" }}>
           ON THE BENCH.
         </h1>
@@ -90,7 +90,7 @@ export default async function NowPage() {
 
       <section className="px-4 lg:px-14 pb-24">
         {repos.length === 0 ? (
-          <p className="opacity-50 text-sm py-10 border-t border-foreground/10 lg:text-base">
+          <p className="opacity-70 text-sm py-10 border-t border-foreground/10 lg:text-base">
             The feed is taking a breather. Check back shortly — or see{" "}
             <Link href="/work" className="underline underline-offset-4">finished work</Link>.
           </p>
@@ -103,30 +103,30 @@ export default async function NowPage() {
                   key={r.name}
                   className="grid grid-cols-1 lg:grid-cols-[160px_1fr_auto] gap-2 lg:gap-10 py-7 border-t border-foreground/10"
                 >
-                  <p className="text-[10px] tracking-[0.22em] uppercase opacity-45 pt-1.5 lg:text-[13px]">
+                  <p className="text-[10px] tracking-[0.22em] uppercase opacity-60 pt-1.5 lg:text-[13px]">
                     Updated {ago(r.pushed_at)}
                   </p>
                   <div>
                     <p className="text-2xl lg:text-3xl leading-tight">
                       {caseSlug ? caseTitles.get(caseSlug) : prettyName(r.name)}
                     </p>
-                    {r.description && <p className="text-sm opacity-55 mt-2 max-w-xl lg:text-base">{r.description}</p>}
+                    {r.description && <p className="text-sm opacity-70 mt-2 max-w-xl lg:text-base">{r.description}</p>}
                     {r.language && (
-                      <p className="text-[10px] tracking-[0.2em] uppercase opacity-40 mt-3 lg:text-[13px]">{r.language}</p>
+                      <p className="text-[10px] tracking-[0.2em] uppercase opacity-60 mt-3 lg:text-[13px]">{r.language}</p>
                     )}
                   </div>
                   <div className="flex lg:flex-col gap-4 lg:gap-2 lg:items-end text-xs tracking-[0.18em] uppercase pt-1 lg:text-sm">
                     {caseSlug && (
-                      <Link href={`/work/${caseSlug}`} className="hover:text-[#EAB308]">
+                      <Link href={`/work/${caseSlug}`} className="hover:text-[var(--accent-text)]">
                         Case study →
                       </Link>
                     )}
                     {r.homepage && (
-                      <a href={r.homepage} target="_blank" rel="noopener noreferrer" className="opacity-60 hover:opacity-100 hover:text-[#EAB308]">
+                      <a href={r.homepage} target="_blank" rel="noopener noreferrer" className="opacity-60 hover:opacity-100 hover:text-[var(--accent-text)]">
                         Live ↗
                       </a>
                     )}
-                    <a href={r.html_url} target="_blank" rel="noopener noreferrer" className="opacity-60 hover:opacity-100 hover:text-[#EAB308]">
+                    <a href={r.html_url} target="_blank" rel="noopener noreferrer" className="opacity-60 hover:opacity-100 hover:text-[var(--accent-text)]">
                       Code ↗
                     </a>
                   </div>

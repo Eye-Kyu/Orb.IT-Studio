@@ -104,7 +104,7 @@ export default function Mission() {
       <div className="flex flex-col lg:flex-row gap-8 lg:gap-20">
         {/* left: decorative label */}
         <div className="lg:w-1/3">
-          <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 lg:text-[13px]">
+          <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 lg:text-[13px]">
             Who We Are
           </p>
         </div>

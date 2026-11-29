@@ -84,7 +84,7 @@ export default function Approach() {
               {/* title */}
               <span
                 className={`flex-1 text-2xl lg:text-4xl leading-tight transition-colors duration-300 ${
-                  isOpen ? "text-[#EAB308]" : "group-hover:text-[#EAB308]/70"
+                  isOpen ? "text-[var(--accent-text)]" : "group-hover:text-[var(--accent-text)]/70"
                 }`}
                 style={{ fontFamily: "borish" }}
               >
@@ -96,7 +96,7 @@ export default function Approach() {
                 animate={{ rotate: isOpen ? 45 : 0 }}
                 transition={{ type: "spring", stiffness: 300, damping: 25 }}
                 className={`text-2xl leading-none flex-shrink-0 transition-colors duration-300 ${
-                  isOpen ? "text-[#EAB308]" : "opacity-40"
+                  isOpen ? "text-[var(--accent-text)]" : "opacity-40"
                 }`}
                 aria-hidden
               >
@@ -115,7 +115,7 @@ export default function Approach() {
                   transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-8 lg:pb-10 pl-20 lg:pl-32 text-base lg:text-lg opacity-55 leading-relaxed max-w-2xl">
+                  <p className="pb-8 lg:pb-10 pl-20 lg:pl-32 text-base lg:text-lg opacity-70 leading-relaxed max-w-2xl">
                     {item.Description}
                   </p>
                 </motion.div>

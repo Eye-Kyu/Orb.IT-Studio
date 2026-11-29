@@ -123,12 +123,12 @@ export default function ContactForm() {
         >
           THANK YOU.
         </h3>
-        <p className="text-base opacity-55 leading-relaxed max-w-sm lg:text-lg">
+        <p className="text-base opacity-70 leading-relaxed max-w-sm lg:text-lg">
           Your message is in. We&apos;ll get back to you within 24 hours — usually sooner.
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase border-b border-foreground/30 pb-1 w-fit hover:border-[#EAB308] hover:text-[#EAB308] transition-colors duration-200 lg:text-sm"
+          className="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase border-b border-foreground/30 pb-1 w-fit hover:border-[#EAB308] hover:text-[var(--accent-text)] transition-colors duration-200 lg:text-sm"
         >
           ← Back to home
         </Link>
@@ -212,7 +212,7 @@ export default function ContactForm() {
 
         {/* services pill select */}
         <div className="cf-field flex flex-col gap-3">
-          <p className="text-[10px] tracking-[0.22em] uppercase opacity-40 lg:text-[13px]">
+          <p className="text-[10px] tracking-[0.22em] uppercase opacity-60 lg:text-[13px]">
             Services interested in
           </p>
           <div className="flex flex-wrap gap-2">
@@ -246,7 +246,7 @@ export default function ContactForm() {
         <div className="cf-field">
           <label
             htmlFor="budget"
-            className="block text-[10px] tracking-[0.22em] uppercase opacity-40 mb-3 lg:text-[13px]"
+            className="block text-[10px] tracking-[0.22em] uppercase opacity-60 mb-3 lg:text-[13px]"
           >
             Budget Range
           </label>
@@ -275,7 +275,7 @@ export default function ContactForm() {
         <div className="cf-field">
           <label
             htmlFor="timeline"
-            className="block text-[10px] tracking-[0.22em] uppercase opacity-40 mb-3 lg:text-[13px]"
+            className="block text-[10px] tracking-[0.22em] uppercase opacity-60 mb-3 lg:text-[13px]"
           >
             Timeline
           </label>
@@ -361,7 +361,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex items-center gap-3 text-xs tracking-[0.22em] uppercase border border-foreground/30 px-6 py-3 hover:border-[#EAB308] hover:text-[#EAB308] transition-all duration-250 disabled:opacity-40 disabled:pointer-events-none lg:text-sm"
+            className="inline-flex items-center gap-3 text-xs tracking-[0.22em] uppercase border border-foreground/30 px-6 py-3 hover:border-[#EAB308] hover:text-[var(--accent-text)] transition-all duration-250 disabled:opacity-40 disabled:pointer-events-none lg:text-sm"
           >
             {isPending ? (
               <>

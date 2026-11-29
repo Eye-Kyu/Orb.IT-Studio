@@ -38,7 +38,9 @@ function SmoothScroll({ children }: SmoothScrollProps) {
       options={{
         lerp: 0.1,
         duration: 1.2,
-        syncTouch: true,
+        // Native scrolling on touch screens: smoother on mid-range phones and
+        // keeps the main thread free (better INP).
+        syncTouch: false,
       }}
     >
       <ScrollTriggerSync />

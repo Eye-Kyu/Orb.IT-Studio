@@ -53,7 +53,7 @@ export default function NairobiClock({ compact = false }: { compact?: boolean })
         />
         Nairobi <span className="tabular-nums">{now.label}</span> EAT
       </p>
-      {!compact && <p className="text-xs opacity-50 lg:text-sm">{s.text}</p>}
+      {!compact && <p className="text-xs opacity-70 lg:text-sm">{s.text}</p>}
     </div>
   );
 }

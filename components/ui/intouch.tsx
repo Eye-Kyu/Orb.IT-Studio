@@ -105,7 +105,7 @@ export default function Intouch() {
 
           {/* right: body + CTAs + email */}
           <div className="it-body lg:w-1/2 flex flex-col gap-8 lg:pb-3">
-            <p className="text-base lg:text-lg opacity-55 leading-relaxed max-w-md">
+            <p className="text-base lg:text-lg opacity-70 leading-relaxed max-w-md">
               Have a project in mind? Want to learn more about what Studio Mizani
               can do for you? Reach out — we&apos;d love to hear from you.
             </p>
@@ -114,14 +114,14 @@ export default function Intouch() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/solutions"
-                className="it-cta inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase border-b border-foreground/30 pb-1 hover:border-[#EAB308] hover:text-[#EAB308] transition-colors duration-250 lg:text-sm"
+                className="it-cta inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase border-b border-foreground/30 pb-1 hover:border-[#EAB308] hover:text-[var(--accent-text)] transition-colors duration-250 lg:text-sm"
               >
                 Start a Project
                 <span className="text-base lg:text-lg">→</span>
               </Link>
               <Link
                 href="/contact"
-                className="it-cta inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase border-b border-foreground/30 pb-1 hover:border-[#EAB308] hover:text-[#EAB308] transition-colors duration-250 lg:text-sm"
+                className="it-cta inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase border-b border-foreground/30 pb-1 hover:border-[#EAB308] hover:text-[var(--accent-text)] transition-colors duration-250 lg:text-sm"
               >
                 Send a Message
                 <span className="text-base lg:text-lg">→</span>

@@ -97,7 +97,7 @@ export default function ContactHeroAndLayout() {
           }}
         />
 
-        <p className="ch-label text-[10px] tracking-[0.25em] uppercase opacity-40 mb-6 lg:text-[13px]">
+        <p className="ch-label text-[10px] tracking-[0.25em] uppercase opacity-60 mb-6 lg:text-[13px]">
           Studio Mizani / Contact
         </p>
 
@@ -125,7 +125,7 @@ export default function ContactHeroAndLayout() {
         <aside className="lg:w-2/5 lg:sticky lg:top-24 lg:self-start flex flex-col gap-10">
           {/* reach us */}
           <div className="ch-info-item flex flex-col gap-1">
-            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 mb-2 lg:text-[13px]">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 mb-2 lg:text-[13px]">
               Reach Us
             </p>
             <a
@@ -138,17 +138,17 @@ export default function ContactHeroAndLayout() {
 
           {/* location */}
           <div className="ch-info-item flex flex-col gap-1">
-            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 mb-2 lg:text-[13px]">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 mb-2 lg:text-[13px]">
               Where
             </p>
             <p className="text-sm opacity-60 lg:text-base">Nairobi, Kenya</p>
-            <p className="text-xs opacity-35 mb-3 lg:text-sm">Working with teams worldwide</p>
+            <p className="text-xs opacity-60 mb-3 lg:text-sm">Working with teams worldwide</p>
             <NairobiClock />
           </div>
 
           {/* your time vs ours */}
           <div className="ch-info-item flex flex-col gap-1">
-            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 mb-2 lg:text-[13px]">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 mb-2 lg:text-[13px]">
               Your Time &amp; Ours
             </p>
             <TimezoneOverlap />
@@ -161,7 +161,7 @@ export default function ContactHeroAndLayout() {
           </div>
 
           <div className="ch-info-item flex flex-col gap-3">
-            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 lg:text-[13px]">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 lg:text-[13px]">
               Rather talk?
             </p>
             <BookCall />
@@ -169,25 +169,25 @@ export default function ContactHeroAndLayout() {
 
           {/* what happens next */}
           <div className="ch-info-item flex flex-col gap-4">
-            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 lg:text-[13px]">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 lg:text-[13px]">
               What Happens Next
             </p>
             {NEXT_STEPS.map((step, i) => (
               <div key={i} className="flex items-start gap-4">
                 <span
-                  className="text-2xl leading-none opacity-[0.08] flex-shrink-0 w-8"
+                  aria-hidden className="text-2xl leading-none opacity-[0.08] flex-shrink-0 w-8"
                   style={{ fontFamily: "borish" }}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <p className="text-sm opacity-55 leading-snug pt-0.5 lg:text-base">{step}</p>
+                <p className="text-sm opacity-70 leading-snug pt-0.5 lg:text-base">{step}</p>
               </div>
             ))}
           </div>
 
           {/* socials */}
           <div className="ch-info-item flex flex-col gap-3">
-            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 mb-1 lg:text-[13px]">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 mb-1 lg:text-[13px]">
               Follow Us
             </p>
             <div className="flex gap-6">
@@ -197,7 +197,7 @@ export default function ContactHeroAndLayout() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs tracking-wider uppercase opacity-50 hover:opacity-100 hover:text-[#EAB308] transition-all duration-200 lg:text-sm"
+                  className="text-xs tracking-wider uppercase opacity-70 hover:opacity-100 hover:text-[var(--accent-text)] transition-all duration-200 lg:text-sm"
                 >
                   {s.label}
                 </Link>

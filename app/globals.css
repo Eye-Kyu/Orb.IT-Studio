@@ -390,6 +390,10 @@ select option {
 /* Prevent w-screen from causing horizontal scroll when scrollbar is visible */
 html {
   overflow-x: hidden;
+  /* WCAG 2.4.11: keep focused elements clear of the fixed top bar and the
+     bottom navigation dock when the browser scrolls them into view. */
+  scroll-padding-top: 6rem;
+  scroll-padding-bottom: 6rem;
 }
 
 /* Responsive modal container */
