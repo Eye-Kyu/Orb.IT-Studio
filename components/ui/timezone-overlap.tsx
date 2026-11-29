@@ -46,12 +46,15 @@ export default function TimezoneOverlap({ className = "" }: { className?: string
     return () => clearInterval(id);
   }, []);
 
-  // Stable, invisible placeholder on the server so nothing shifts on hydrate.
+  // Server render: a true, visitor-neutral version, so real text paints
+  // immediately (good for LCP) and nothing shifts when it personalises.
   if (!state) {
     return (
-      <div className={`flex flex-col gap-2 ${className}`} aria-hidden>
-        <p className="text-xs tracking-[0.18em] uppercase opacity-0 lg:text-sm">--:--</p>
-        <p className="text-sm opacity-0 lg:text-base">&nbsp;</p>
+      <div className={`flex flex-col gap-2 ${className}`}>
+        <p className="text-xs tracking-[0.18em] uppercase lg:text-sm">Nairobi · UTC+3, all year</p>
+        <p className="text-sm opacity-70 leading-snug max-w-md lg:text-base">
+          We work with teams across time zones and plan calls around yours.
+        </p>
       </div>
     );
   }

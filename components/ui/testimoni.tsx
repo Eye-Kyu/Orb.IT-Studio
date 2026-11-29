@@ -92,7 +92,7 @@ export default function Testimonials() {
             </p>
             <p className="leading-none tabular-nums" style={{ fontFamily: "borish" }}>
               <span className="text-[clamp(3.5rem,7vw,96px)] text-[#EAB308]">{pad(index + 1)}</span>
-              <span className="text-[clamp(1.5rem,2.5vw,36px)] text-white/35"> / {pad(total)}</span>
+              <span className="text-[clamp(1.5rem,2.5vw,36px)] text-white/60"> / {pad(total)}</span>
             </p>
           </div>
 
