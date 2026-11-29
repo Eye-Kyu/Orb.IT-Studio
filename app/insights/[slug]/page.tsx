@@ -6,6 +6,7 @@ import { caseStudies } from "@/lib/work-data";
 import WorkCard from "@/components/ui/work-card";
 import BookCall from "@/components/ui/book-call";
 import JsonLd from "@/components/ui/json-ld";
+import { noBreakHyphens } from "@/lib/utils";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo";
 
 interface PageProps {
@@ -93,7 +94,7 @@ export default async function InsightPage({ params }: PageProps) {
             </span>
           </p>
           <h1 className="text-[clamp(2.5rem,7vw,96px)] leading-[0.95] tracking-tight max-w-5xl" style={{ fontFamily: "borish" }}>
-            {a.title}
+            {noBreakHyphens(a.title)}
           </h1>
           <p className="max-w-3xl mt-8 text-lg lg:text-2xl opacity-80 leading-relaxed">{a.dek}</p>
           <p className="mt-8 text-xs tracking-[0.18em] uppercase opacity-70 lg:text-sm">By Studio Mizani, Nairobi</p>

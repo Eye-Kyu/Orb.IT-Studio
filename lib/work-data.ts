@@ -50,7 +50,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "kizazi",
     client: "Kizazi",
     title: "A living family memory",
-    sector: "Heritage · Product",
+    sector: "Family heritage",
     year: "2026",
     services: ["app-development", "it-consulting"],
     summary:

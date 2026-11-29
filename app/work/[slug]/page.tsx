@@ -5,6 +5,7 @@ import { caseStudies, getCaseStudy, getNextCaseStudy } from "@/lib/work-data";
 import { services } from "@/lib/services-data";
 import { WorkCover } from "@/components/ui/work-card";
 import JsonLd from "@/components/ui/json-ld";
+import { noBreakHyphens } from "@/lib/utils";
 import Image from "next/image";
 import BookCall from "@/components/ui/book-call";
 import BeforeAfter from "@/components/ui/before-after";
@@ -79,7 +80,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           className="text-[clamp(3rem,9vw,120px)] leading-[0.92] tracking-tight max-w-5xl"
           style={{ fontFamily: "borish" }}
         >
-          {c.title}
+          {noBreakHyphens(c.title)}
         </h1>
         <p className="max-w-2xl mt-8 text-base lg:text-xl opacity-75 leading-relaxed">{c.summary}</p>
 
