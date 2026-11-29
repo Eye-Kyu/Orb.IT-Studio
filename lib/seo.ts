@@ -139,6 +139,18 @@ export function caseStudySchema(c: CaseStudy) {
   };
 }
 
+export function faqSchema(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
 // Serialise for a <script type="application/ld+json">, escaping "<" so content
 // can never close the script tag.
 export function ldJson(data: unknown) {
