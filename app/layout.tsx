@@ -5,7 +5,6 @@ import Navbar from "@/components/ui/navbar";
 import Footer from "@/components/ui/footer";
 import SmoothScroll from "../components/ui/smoothscroll";
 import ThemeProvider from "@/components/ui/theme-provider";
-import ScrollColorProvider from "@/components/ui/scroll-color-provider";
 import Cursor from "@/components/ui/cursor";
 import JsonLd from "@/components/ui/json-ld";
 import { SITE, organizationSchema } from "@/lib/seo";
@@ -108,7 +107,7 @@ export default function RootLayout({
         <JsonLd data={organizationSchema()} />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var c=document.documentElement.classList;c.toggle('dark',t==='dark');c.toggle('light',t!=='dark')}catch(e){}`,
+            __html: `document.documentElement.classList.add('js-reveal');try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var c=document.documentElement.classList;c.toggle('dark',t==='dark');c.toggle('light',t!=='dark')}catch(e){}`,
           }}
         />
       </head>
@@ -123,7 +122,6 @@ export default function RootLayout({
         </a>
         <ThemeProvider>
           <Cursor />
-          <ScrollColorProvider />
           <SmoothScroll>
             <Navbar />
             {children}

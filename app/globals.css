@@ -426,3 +426,31 @@ html.custom-cursor,
 html.custom-cursor * {
   cursor: none !important;
 }
+
+/* Scroll reveals without GSAP (components/ui/use-reveal.ts marks the root
+   with data-revealed). Only hidden when JS is running (html.js-reveal) and
+   the visitor allows motion; otherwise everything is simply visible.
+   Timings mirror the old GSAP versions (power3 ≈ cubic-bezier below). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-reveal .reveal-root:not([data-revealed]) .reveal-up {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  html.js-reveal .reveal-root:not([data-revealed]) .reveal-fade {
+    opacity: 0;
+  }
+  html.js-reveal .reveal-root:not([data-revealed]) .reveal-clip {
+    clip-path: inset(0 100% 0 0);
+  }
+  html.js-reveal .reveal-root .reveal-up {
+    transition: opacity 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) var(--reveal-delay, 0s),
+      transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) var(--reveal-delay, 0s);
+  }
+  html.js-reveal .reveal-root .reveal-fade {
+    transition: opacity 0.7s ease var(--reveal-delay, 0.5s);
+  }
+  html.js-reveal .reveal-root .reveal-clip {
+    clip-path: inset(0 0% 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.645, 0.045, 0.355, 1) var(--reveal-delay, 0s);
+  }
+}
