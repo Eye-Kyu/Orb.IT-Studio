@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Separator } from "@radix-ui/themes";
+import Rule from "./rule";
 import NairobiClock from "./nairobi-clock";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -73,7 +73,7 @@ export default function Footer() {
 
   return (
     <footer ref={ref} className="w-full">
-      <Separator color="yellow" orientation="horizontal" size="4" />
+      <Rule />
 
       <div className="px-4 lg:px-14 pt-12 pb-8 lg:pt-16 lg:pb-10">
         <div className="flex flex-col lg:flex-row lg:items-start gap-12 lg:gap-0">

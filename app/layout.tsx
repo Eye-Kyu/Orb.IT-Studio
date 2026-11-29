@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/ui/navbar";
-import "@radix-ui/themes/styles.css";
 import Footer from "@/components/ui/footer";
 import SmoothScroll from "../components/ui/smoothscroll";
 import ThemeProvider from "@/components/ui/theme-provider";

@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Separator, Flex } from "@radix-ui/themes";
+import Rule from "./rule";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -75,9 +75,7 @@ export default function Intouch() {
 
   return (
     <div ref={ref}>
-      <Flex direction="column" gap="4">
-        <Separator color="yellow" orientation="horizontal" size="4" />
-      </Flex>
+      <Rule />
 
       <div className="relative overflow-hidden px-4 lg:px-14 py-16 lg:py-24">
         {/* ambient glow */}
@@ -141,9 +139,7 @@ export default function Intouch() {
         </div>
       </div>
 
-      <Flex direction="column" gap="4">
-        <Separator color="yellow" orientation="horizontal" size="4" />
-      </Flex>
+      <Rule />
     </div>
   );
 }

@@ -16,7 +16,9 @@
   --brand: #EAB308;
   --brand-teal: #004238;
   --brand-ember: #F15A22;
-  --brand-lagoon: #0d9488;
+  --brand-lagoon: #0f766e; /* teal-700: 5.5:1 on white */
+  --accent-text: #a16207; /* brand yellow is 1.9:1 on white; use amber-700 for text */
+  --rule: #ebbc0097; /* yellow hairline (was Radix yellow-a6) */
   color-scheme: light;
 }
 @font-face {
@@ -48,6 +50,8 @@
 .dark {
   --background: 240 3% 11%;
   --foreground: 0 0% 93%;
+  --accent-text: #EAB308;
+  --rule: #fec40046;
   --hovered: #e756a6;
   --brand-lagoon: #2dd4bf;
   color-scheme: dark;
@@ -59,6 +63,8 @@
   :root:not(.light):not(.dark) {
     --background: 240 3% 11%;
     --foreground: 0 0% 93%;
+    --accent-text: #EAB308;
+    --rule: #fec40046;
     --brand-lagoon: #2dd4bf;
     color-scheme: dark;
   }

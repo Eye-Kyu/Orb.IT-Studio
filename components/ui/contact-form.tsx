@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { gsap } from "gsap";
@@ -34,21 +33,19 @@ function FloatingLabel({
     >
       <motion.label
         htmlFor={id}
-        animate={
-          focused || filled
-            ? { y: -18, scale: 0.78, color: focused ? "#EAB308" : "#888" }
-            : { y: 0, scale: 1, color: "#888" }
-        }
+        animate={focused || filled ? { y: -18, scale: 0.78 } : { y: 0, scale: 1 }}
         transition={{ duration: 0.18, ease: "easeOut" }}
-        className="absolute left-0 top-2 text-sm origin-left pointer-events-none lg:text-base"
+        className={`absolute left-0 top-2 text-sm origin-left pointer-events-none transition-colors duration-200 lg:text-base ${
+          focused ? "text-[var(--accent-text)]" : "text-foreground/65"
+        }`}
         style={{ fontFamily: "Satoshi, sans-serif" }}
       >
         {label}
-        {required && <span className="text-[#EAB308] ml-0.5">*</span>}
+        {required && <span className="text-[var(--accent-text)] ml-0.5">*</span>}
       </motion.label>
       <div
         style={{
-          borderBottom: `1px solid ${focused ? "#EAB308" : "#444"}`,
+          borderBottom: `1px solid ${focused ? "#EAB308" : "hsl(var(--foreground) / 0.45)"}`,
           transition: "border-color 0.2s ease",
         }}
       >
@@ -59,10 +56,17 @@ function FloatingLabel({
 }
 
 export default function ContactForm() {
-  const searchParams = useSearchParams();
-  const preServices = sanitizeServices(searchParams.get("services")?.split(",") ?? []);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
 
-  const [selected, setSelected] = useState<Set<string>>(new Set(preServices));
+  // Pre-select services from ?services=a,b (links from the solutions pages).
+  // Read after mount rather than with useSearchParams, so the form renders on
+  // the server and the page doesn't jump when it hydrates.
+  useEffect(() => {
+    const pre = sanitizeServices(
+      new URLSearchParams(window.location.search).get("services")?.split(",") ?? []
+    );
+    if (pre.length) setSelected(new Set(pre));
+  }, []);
   const formRef = useRef<HTMLDivElement>(null);
   const [isPending, setIsPending] = useState(false);
   const [state, setState] = useState<ContactFormState | null>(null);

@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Separator, Flex } from "@radix-ui/themes";
+import Rule from "./rule";
 import ServiceSelector from "./service-selector";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -67,9 +67,7 @@ export default function Startproject() {
 
   return (
     <div ref={ref}>
-      <Flex direction="column" gap="4">
-        <Separator color="yellow" orientation="horizontal" size="4" />
-      </Flex>
+      <Rule />
 
       <div className="px-4 lg:px-14 py-12 lg:py-20">
         {/* service selector */}
@@ -91,9 +89,7 @@ export default function Startproject() {
         </div>
       </div>
 
-      <Flex direction="column" gap="4">
-        <Separator color="yellow" orientation="horizontal" size="4" />
-      </Flex>
+      <Rule />
     </div>
   );
 }
