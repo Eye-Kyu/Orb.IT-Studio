@@ -27,6 +27,62 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "kizazi",
+    client: "Kizazi",
+    title: "A living family memory",
+    sector: "Heritage · Product",
+    year: "2026",
+    services: ["app-development", "it-consulting"],
+    summary:
+      "A multi-generational family heritage platform: genealogy, archive and storytelling, with an immersive 3D family view.",
+    challenge:
+      "Family trees break on real families: polygamy, adoption, remarriage, clan systems and disputed parentage are the norm, not edge cases. Families also needed to start from a single photo or document, not hours of data entry.",
+    approach: [
+      "A graph-native model where every relationship is a claim with a verification level and linked evidence.",
+      "AI extraction that turns an uploaded document or photo into people and relationships, validated before it is saved.",
+      "Shared edits go through suggestion, review and approval, so every change is auditable.",
+      "An immersive WebGL \"family galaxy\" with a lightweight fallback for low-bandwidth phones.",
+    ],
+    built: [
+      "Family tree, timeline and map views, plus a 3D family galaxy",
+      "Document extraction, transcription and family interviews",
+      "Evidence vault, memorials and time capsules",
+    ],
+    stack: ["Next.js 15", "TypeScript", "Hono", "Neo4j", "Cloudinary", "Claude API", "three.js", "Turborepo"],
+    accent: "#9a3412",
+    outcomes: [],
+    featured: true,
+  },
+  {
+    slug: "turf-gong",
+    client: "Turf Gong",
+    title: "Fantasy football for street football",
+    sector: "Sport · Community",
+    year: "2026",
+    services: ["app-development"],
+    summary:
+      "An FPL-style fantasy league for a weekly 4–6-a-side street football group in Nairobi, with live scoring, fines and stats.",
+    challenge:
+      "Fantasy football assumes fixed real-world teams. This group has none: whoever shows up on game day is sorted into new teams each week, so squads, scoring and stats all had to work on top of that fluid reality.",
+    approach: [
+      "Modelled game-day teams as ephemeral weekly groupings, separate from each manager's persistent fantasy squad.",
+      "Clear roles (super admin, organiser, manager), with permissions enforced on the server, never just in the UI.",
+      "Built for the group chat: an installable app with push notifications, a feed, comments and reactions.",
+    ],
+    built: [
+      "Fantasy squads, gameweeks, live scoring and leaderboards",
+      "Organiser tools: attendance, team sorting, fines and appeals, point adjustments",
+      "Predictions, duels and mini-leagues, player-of-the-week votes, awards and photos",
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL (Neon)", "Drizzle ORM", "Vitest"],
+    image: "/work/turf-gong.png",
+    accent: "#15803d",
+    liveUrl: "https://turf-gong.vercel.app",
+    repoUrl: "https://github.com/Eye-Kyu/Fantasy-Turf",
+    outcomes: [],
+    featured: true,
+  },
+  {
     slug: "bravair-logistics",
     client: "Bravair Logistics",
     title: "From farm to global market",
@@ -145,6 +201,62 @@ export const caseStudies: CaseStudy[] = [
     repoUrl: "https://github.com/Eye-Kyu/School-Management",
     outcomes: [],
     featured: true,
+  },
+  {
+    slug: "tanus-collection",
+    client: "Tanus Collection",
+    title: "Quiet luxury, paid by M-Pesa",
+    sector: "Fashion retail",
+    year: "2026",
+    services: ["web-design", "app-development", "branding"],
+    summary:
+      "A storefront and owner admin for a Nairobi boutique selling women's apparel, shoes and fragrance, with M-Pesa checkout.",
+    challenge:
+      "A boutique sells on look and feel, but its customers pay by M-Pesa on a phone. The store had to feel editorial and premium while making mobile-money checkout reliable, even when Safaricom's confirmation arrives late.",
+    approach: [
+      "A \"Quiet Luxury Editorial\" design direction, with Day and Night modes.",
+      "M-Pesa STK push checkout: prices and stock are re-read from the database when an order is placed, and payment confirmation marks the order paid and reduces stock exactly once.",
+      "If Safaricom's callback is slow, the server asks Daraja for the result directly; a failed payment can be retried on the same or another number.",
+      "An admin panel so the owner can run campaigns and manage the catalogue without a developer.",
+    ],
+    built: [
+      "Responsive storefront for phones, tablets and desktops",
+      "M-Pesa (Safaricom Daraja) checkout with order tracking",
+      "Owner admin: products, orders, campaigns, lookbooks and photo uploads",
+    ],
+    stack: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "Motion", "PostgreSQL", "Drizzle ORM", "Safaricom Daraja"],
+    accent: "#7c5c46",
+    liveUrl: "https://tanus-collections.vercel.app",
+    outcomes: [],
+    featured: false,
+  },
+  {
+    slug: "propertyos",
+    client: "PropertyOS",
+    title: "Property management, run from one place",
+    sector: "Real estate · SaaS",
+    year: "2026",
+    services: ["app-development", "it-consulting"],
+    summary:
+      "A property management platform covering properties, tenants, work orders, inspections, utilities and accounting.",
+    challenge:
+      "Property managers track rent, repairs, inspections and the books across separate spreadsheets and messages. They needed one system that keeps each organisation's data separate and does the routine checks for them.",
+    approach: [
+      "Every query is scoped to the signed-in user's organisation, with role-based team permissions.",
+      "A daily 06:00 (Nairobi time) job bills rent, emails tenants with reminders, flags overdue and compliance items, and schedules preventive maintenance. It is safe to re-run, so nothing is ever billed twice.",
+      "AI-drafted reports using Claude, with structured output.",
+    ],
+    built: [
+      "Properties, assets, inspections, utilities and work orders",
+      "Accounting workspace with bank-statement CSV import",
+      "Tenant portal and team management",
+      "Reports and email notifications",
+    ],
+    stack: ["React 19", "Vite", "TypeScript", "Tailwind CSS", "Hono", "PostgreSQL", "Drizzle ORM", "Better Auth"],
+    accent: "#334155",
+    repoUrl: "https://github.com/Eye-Kyu/propertyos",
+    outcomes: [],
+    featured: false,
   },
   {
     slug: "mwakie-visuals",

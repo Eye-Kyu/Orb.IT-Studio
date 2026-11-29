@@ -2,7 +2,7 @@ import Link from "next/link";
 import { caseStudies } from "@/lib/work-data";
 import WorkCard from "./work-card";
 
-export default function FeaturedWork({ limit = 4 }: { limit?: number }) {
+export default function FeaturedWork({ limit = 6 }: { limit?: number }) {
   const featured = caseStudies.filter((c) => c.featured).slice(0, limit);
 
   return (
