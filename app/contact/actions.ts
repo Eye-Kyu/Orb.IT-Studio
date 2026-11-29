@@ -85,7 +85,7 @@ export async function submitContactForm(
     return { success: false, error: "Please enter a valid email address." };
   }
 
-  const h = headers();
+  const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
   if (rateLimited(ip)) {
     return {
