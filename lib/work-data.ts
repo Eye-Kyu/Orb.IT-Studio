@@ -86,7 +86,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Immersive, with a fallback",
-        why: "The 3D family galaxy checks the device first. Weak GPUs, low memory and reduced-motion settings get a lighter view instead of a broken one.",
+        why: "The 3D family galaxy checks the device first. Phones without a real GPU, and anyone who prefers reduced motion, get a lightweight tree view instead, and never download the 3D code at all.",
       },
     ],
     outcomes: [],

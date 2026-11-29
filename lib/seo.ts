@@ -141,6 +141,24 @@ export function caseStudySchema(c: CaseStudy) {
   };
 }
 
+export function articleSchema(a: { slug: string; title: string; dek: string; date: string; tags: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.dek,
+    datePublished: a.date,
+    dateModified: a.date,
+    keywords: a.tags.join(", "),
+    url: `${SITE.url}/insights/${a.slug}`,
+    mainEntityOfPage: `${SITE.url}/insights/${a.slug}`,
+    image: `${SITE.url}/opengraph-image`,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    inLanguage: "en",
+  };
+}
+
 export function faqSchema(faqs: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
