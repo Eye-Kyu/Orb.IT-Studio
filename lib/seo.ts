@@ -7,9 +7,9 @@ import type { CaseStudy } from "@/lib/work-data";
 export const SITE = {
   url: "https://studiomizani.com",
   name: "Studio Mizani",
-  tagline: "Web Design, Branding & App Development in Nairobi",
+  tagline: "Design & Engineering Studio in Nairobi, for Teams Worldwide",
   description:
-    "Studio Mizani is a founder-led design and tech studio in Nairobi, Kenya. We design and build websites, brands, web apps and mobile apps for businesses in Kenya and worldwide.",
+    "Studio Mizani is a founder-led design and engineering studio based in Nairobi, Kenya, working with teams around the world. We design and build brands, websites, web apps and mobile apps.",
   email: "hello@studiomizani.com",
   city: "Nairobi",
   country: "KE",
@@ -88,7 +88,7 @@ export function organizationSchema() {
         url: SITE.url,
         name: SITE.name,
         publisher: { "@id": ORG_ID },
-        inLanguage: "en-KE",
+        inLanguage: "en",
       },
     ],
   };
@@ -113,7 +113,7 @@ export function serviceSchema(slug: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `${titleCase(s.title)} in Nairobi`,
+    name: titleCase(s.title),
     serviceType: titleCase(s.title),
     description: s.description,
     url: `${SITE.url}/solutions/${s.slug}`,

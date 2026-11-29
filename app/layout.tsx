@@ -29,7 +29,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://studiomizani.com"),
   title: {
-    default: "Studio Mizani | Web Design, Branding & App Development in Nairobi",
+    default: "Studio Mizani | Design & Engineering Studio in Nairobi, for Teams Worldwide",
     template: "%s | Studio Mizani",
   },
   description:
@@ -49,6 +49,12 @@ export const metadata: Metadata = {
     "website developer Kenya",
     "Next.js developer Kenya",
     "e-commerce website Kenya",
+    "design and engineering studio",
+    "product design studio",
+    "Next.js agency",
+    "remote design and development team",
+    "nearshore development Europe",
+    "M-Pesa integration",
   ],
   authors: [{ name: "Studio Mizani", url: "https://studiomizani.com" }],
   creator: "Studio Mizani",
@@ -65,19 +71,19 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_KE",
+    locale: "en_GB",
     url: "https://studiomizani.com",
     siteName: "Studio Mizani",
-    title: "Studio Mizani | Web Design, Branding & App Development in Nairobi",
+    title: "Studio Mizani | Design & Engineering Studio in Nairobi, for Teams Worldwide",
     description:
-      "We build brands, create digital experiences, and shape the stories of tomorrow. A Digital Design and Tech Studio based in Nairobi, Kenya.",
+      "Brands, websites and products, designed and built by a founder-led studio in Nairobi for teams around the world.",
     // Image is supplied automatically by app/opengraph-image.tsx
   },
   twitter: {
     card: "summary_large_image",
-    title: "Studio Mizani | Web Design, Branding & App Development in Nairobi",
+    title: "Studio Mizani | Design & Engineering Studio in Nairobi, for Teams Worldwide",
     description:
-      "We build brands, create digital experiences, and shape the stories of tomorrow.",
+      "Brands, websites and products, designed and built by a founder-led studio in Nairobi for teams around the world.",
     // Image is supplied automatically by app/opengraph-image.tsx
     creator: "@studiomizan",
   },
@@ -97,7 +103,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-KE">
+    <html lang="en">
       <head>
         <JsonLd data={organizationSchema()} />
         <script

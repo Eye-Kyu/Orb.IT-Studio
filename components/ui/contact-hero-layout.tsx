@@ -21,7 +21,7 @@ function splitChars(text: string) {
 
 const NEXT_STEPS = [
   "You get a copy of your brief by email",
-  "We reply within 24 hours, Nairobi time",
+  "We reply within 24 hours, wherever you are",
   "A short call to pin down scope and budget",
   "A written proposal — then we get to work",
 ];
@@ -144,7 +144,7 @@ export default function ContactHeroAndLayout() {
               Where
             </p>
             <p className="text-sm opacity-60 lg:text-base">Nairobi, Kenya</p>
-            <p className="text-xs opacity-35 mb-3 lg:text-sm">Working globally</p>
+            <p className="text-xs opacity-35 mb-3 lg:text-sm">Working with teams worldwide</p>
             <NairobiClock />
           </div>
 

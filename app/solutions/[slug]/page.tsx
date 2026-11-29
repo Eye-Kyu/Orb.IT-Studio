@@ -25,10 +25,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const name = titleCase(service.title);
   return {
-    title: `${name} in Nairobi, Kenya`,
+    title: `${name} Studio — Nairobi, for Teams Worldwide`,
     description: service.description,
     openGraph: {
-      title: `${name} in Nairobi | Studio Mizani`,
+      title: `${name} | Studio Mizani, Nairobi`,
       description: service.tagline,
       url: `https://studiomizani.com/solutions/${service.slug}`,
     },

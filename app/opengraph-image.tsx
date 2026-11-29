@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export const alt = "Studio Mizani — Digital Design & Tech Studio Nairobi";
+export const alt = "Studio Mizani — Design & Engineering Studio in Nairobi, for teams worldwide";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -49,7 +49,7 @@ export default function Image() {
             color: "#a3a3a3",
           }}
         >
-          Digital Design &amp; Tech Studio — Nairobi
+          Design &amp; Engineering Studio · Nairobi, for teams worldwide
         </div>
       </div>
     ),

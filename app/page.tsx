@@ -24,8 +24,9 @@ export default function Home() {
 
       <section className="py-24 lg:py-40 -mt-[80px] relative">
         <Orby>
-          A design and tech studio in Nairobi. We build the brands, websites
-          and products that make people stop scrolling — and start buying.
+          A design and engineering studio in Nairobi, working with teams
+          around the world. We build the brands, websites and products that
+          make people stop scrolling — and start buying.
         </Orby>
       </section>
 
@@ -60,7 +61,7 @@ export default function Home() {
         <Subtopic>GOT SOMETHING IN MIND?</Subtopic>
         <Centertext>
           Build your brief in two minutes and get an instant timeline estimate.
-          A real reply follows within 24 hours, Nairobi time.
+          A real reply follows within 24 hours, wherever you are.
         </Centertext>
         <div className="flex flex-col lg:flex-row-reverse w-full lg:gap-3 items-center justify-center space-y-3 lg:space-y-0">
           <Miniservices href="/now">See what&apos;s on the bench</Miniservices>

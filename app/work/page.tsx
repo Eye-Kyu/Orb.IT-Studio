@@ -4,12 +4,12 @@ import { caseStudies } from "@/lib/work-data";
 import WorkCard from "@/components/ui/work-card";
 
 export const metadata: Metadata = {
-  title: "Portfolio — Websites & Apps Built in Nairobi",
+  title: "Portfolio — Websites, Apps & Products",
   description:
-    "Case studies from Studio Mizani: websites, web apps and platforms designed and built in Nairobi for logistics, travel, retail, education and more.",
+    "Case studies from Studio Mizani: websites, web apps, platforms and our own products, designed and built in Nairobi for clients and markets around the world.",
   openGraph: {
     title: "Work | Studio Mizani",
-    description: "Websites, platforms and products built in Nairobi.",
+    description: "Websites, platforms and products, built in Nairobi for markets worldwide.",
     url: "https://studiomizani.com/work",
   },
   alternates: { canonical: "https://studiomizani.com/work" },

@@ -148,7 +148,7 @@ export async function submitContactForm(
       text: [
         "Hi there,",
         "",
-        "Thanks for reaching out to Studio Mizani. Your message is in, and you'll hear from us within 24 hours (Nairobi time) — usually sooner.",
+        "Thanks for reaching out to Studio Mizani. Your message is in, and you'll hear from us within 24 hours — usually sooner.",
         "",
         ...briefLines,
         "In the meantime, have a look at recent work: https://studiomizani.com/work",

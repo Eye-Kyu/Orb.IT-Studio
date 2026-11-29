@@ -95,7 +95,7 @@ export default function AgencyHero() {
 
       {/* top bar */}
       <div className="ah-topbar flex items-center justify-between px-4 lg:px-14 pt-8 lg:pt-12 text-[10px] tracking-[0.25em] uppercase opacity-40 lg:text-[13px]">
-        <span>Nairobi, Kenya</span>
+        <span>Nairobi, Kenya · Worldwide</span>
         <span>Est. 2020</span>
       </div>
 
