@@ -17,7 +17,7 @@ export default function Miniservices({ children, href }: Mservices) {
   );
   if (!href) return <div className={BOX}>{inner}</div>;
   return (
-    <Link href={href} className={`${BOX} hover:border-[#EAB308] hover:text-[#EAB308] hover:bg-[#EAB308]/5`}>
+    <Link href={href} className={`${BOX} hover:border-[#EAB308] hover:text-[var(--accent-text)] hover:bg-[#EAB308]/5`}>
       {inner}
     </Link>
   );

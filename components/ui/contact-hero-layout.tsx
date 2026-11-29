@@ -4,12 +4,10 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import ContactForm from "./contact-form";
 import NairobiClock from "./nairobi-clock";
+import TimezoneOverlap from "./timezone-overlap";
+import BookCall from "./book-call";
 
 const HERO_LINES = ["KARIBU.", "SAY HELLO."];
-
-// Set NEXT_PUBLIC_CAL_URL (e.g. https://cal.com/studiomizan/intro) to show a
-// "book a call" button for people who'd rather talk than type.
-const CAL_URL = process.env.NEXT_PUBLIC_CAL_URL;
 
 function splitChars(text: string) {
   return text.split("").map((char, i) => (
@@ -21,7 +19,7 @@ function splitChars(text: string) {
 
 const NEXT_STEPS = [
   "You get a copy of your brief by email",
-  "We reply within 24 hours, Nairobi time",
+  "We reply within 24 hours, wherever you are",
   "A short call to pin down scope and budget",
   "A written proposal — then we get to work",
 ];
@@ -99,7 +97,7 @@ export default function ContactHeroAndLayout() {
           }}
         />
 
-        <p className="ch-label text-[10px] tracking-[0.25em] uppercase opacity-40 mb-6 lg:text-[13px]">
+        <p className="ch-label text-[10px] tracking-[0.25em] uppercase opacity-60 mb-6 lg:text-[13px]">
           Studio Mizani / Contact
         </p>
 
@@ -127,7 +125,7 @@ export default function ContactHeroAndLayout() {
         <aside className="lg:w-2/5 lg:sticky lg:top-24 lg:self-start flex flex-col gap-10">
           {/* reach us */}
           <div className="ch-info-item flex flex-col gap-1">
-            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 mb-2 lg:text-[13px]">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 mb-2 lg:text-[13px]">
               Reach Us
             </p>
             <a
@@ -140,51 +138,56 @@ export default function ContactHeroAndLayout() {
 
           {/* location */}
           <div className="ch-info-item flex flex-col gap-1">
-            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 mb-2 lg:text-[13px]">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 mb-2 lg:text-[13px]">
               Where
             </p>
             <p className="text-sm opacity-60 lg:text-base">Nairobi, Kenya</p>
-            <p className="text-xs opacity-35 mb-3 lg:text-sm">Working globally</p>
+            <p className="text-xs opacity-60 mb-3 lg:text-sm">Working with teams worldwide</p>
             <NairobiClock />
           </div>
 
-          {CAL_URL && (
-            <div className="ch-info-item flex flex-col gap-3">
-              <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 lg:text-[13px]">
-                Rather talk?
-              </p>
-              <a
-                href={CAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 w-fit text-xs tracking-[0.22em] uppercase bg-[#EAB308] text-black px-5 py-3 hover:bg-yellow-400 transition-colors lg:text-sm"
-              >
-                Book a 20-min call <span aria-hidden>↗</span>
-              </a>
-            </div>
-          )}
+          {/* your time vs ours */}
+          <div className="ch-info-item flex flex-col gap-1">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 mb-2 lg:text-[13px]">
+              Your Time &amp; Ours
+            </p>
+            <TimezoneOverlap />
+            <Link
+              href="/working-with-us"
+              className="mt-3 text-xs tracking-[0.18em] uppercase border-b border-foreground/30 pb-1 w-fit hover:border-[#EAB308] hover:text-[var(--accent-text)] transition-colors lg:text-sm"
+            >
+              How we work with teams abroad →
+            </Link>
+          </div>
+
+          <div className="ch-info-item flex flex-col gap-3">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 lg:text-[13px]">
+              Rather talk?
+            </p>
+            <BookCall />
+          </div>
 
           {/* what happens next */}
           <div className="ch-info-item flex flex-col gap-4">
-            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 lg:text-[13px]">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 lg:text-[13px]">
               What Happens Next
             </p>
             {NEXT_STEPS.map((step, i) => (
               <div key={i} className="flex items-start gap-4">
                 <span
-                  className="text-2xl leading-none opacity-[0.08] flex-shrink-0 w-8"
+                  aria-hidden className="text-2xl leading-none opacity-[0.08] flex-shrink-0 w-8"
                   style={{ fontFamily: "borish" }}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <p className="text-sm opacity-55 leading-snug pt-0.5 lg:text-base">{step}</p>
+                <p className="text-sm opacity-70 leading-snug pt-0.5 lg:text-base">{step}</p>
               </div>
             ))}
           </div>
 
           {/* socials */}
           <div className="ch-info-item flex flex-col gap-3">
-            <p className="text-[10px] tracking-[0.25em] uppercase opacity-35 mb-1 lg:text-[13px]">
+            <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 mb-1 lg:text-[13px]">
               Follow Us
             </p>
             <div className="flex gap-6">
@@ -194,7 +197,7 @@ export default function ContactHeroAndLayout() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs tracking-wider uppercase opacity-50 hover:opacity-100 hover:text-[#EAB308] transition-all duration-200 lg:text-sm"
+                  className="text-xs tracking-wider uppercase opacity-70 hover:opacity-100 hover:text-[var(--accent-text)] transition-all duration-200 lg:text-sm"
                 >
                   {s.label}
                 </Link>

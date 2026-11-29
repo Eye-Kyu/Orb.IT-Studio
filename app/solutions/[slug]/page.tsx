@@ -25,10 +25,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const name = titleCase(service.title);
   return {
-    title: `${name} in Nairobi, Kenya`,
+    title: `${name} Studio — Nairobi, for Teams Worldwide`,
     description: service.description,
     openGraph: {
-      title: `${name} in Nairobi | Studio Mizani`,
+      title: `${name} | Studio Mizani, Nairobi`,
       description: service.tagline,
       url: `https://studiomizani.com/solutions/${service.slug}`,
     },
@@ -79,14 +79,14 @@ export default async function ServicePage({ params }: PageProps) {
             </p>
 
             <div>
-              <p className="text-[10px] tracking-[0.25em] uppercase opacity-40 mb-3 lg:text-[13px]">
+              <p className="text-[10px] tracking-[0.25em] uppercase opacity-60 mb-3 lg:text-[13px]">
                 Included
               </p>
               <div className="flex flex-wrap gap-2" id="subservices">
                 {service.subservices.map((sub) => (
                   <span
                     key={sub}
-                    className="text-xs tracking-wider uppercase border border-foreground/25 rounded-full px-3.5 py-1.5 hover:border-[#EAB308]/60 hover:text-[#EAB308] transition-colors duration-200 cursor-default lg:text-sm"
+                    className="text-xs tracking-wider uppercase border border-foreground/25 rounded-full px-3.5 py-1.5 hover:border-[#EAB308]/60 hover:text-[var(--accent-text)] transition-colors duration-200 cursor-default lg:text-sm"
                   >
                     {sub}
                   </span>
@@ -106,10 +106,10 @@ export default async function ServicePage({ params }: PageProps) {
       {work.length > 0 && (
         <section className="px-4 lg:px-14 py-16 lg:py-24 border-b border-foreground/10">
           <div className="flex items-end justify-between gap-6 mb-10">
-            <p className="text-xs tracking-[0.25em] uppercase opacity-40 lg:text-sm">
+            <p className="text-xs tracking-[0.25em] uppercase opacity-60 lg:text-sm">
               {service.title.toLowerCase()} in the wild
             </p>
-            <Link href="/work" className="text-xs tracking-[0.22em] uppercase opacity-60 hover:opacity-100 hover:text-[#EAB308] lg:text-sm">
+            <Link href="/work" className="text-xs tracking-[0.22em] uppercase opacity-60 hover:opacity-100 hover:text-[var(--accent-text)] lg:text-sm">
               All work →
             </Link>
           </div>
@@ -123,7 +123,7 @@ export default async function ServicePage({ params }: PageProps) {
 
       {/* 4 — Related Services */}
       <section className="px-4 lg:px-14 py-16 lg:py-24 border-b border-foreground/10">
-        <p className="text-xs tracking-[0.25em] uppercase opacity-40 mb-8 lg:text-sm">
+        <p className="text-xs tracking-[0.25em] uppercase opacity-60 mb-8 lg:text-sm">
           Other Services
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px border border-foreground/10">
@@ -141,13 +141,13 @@ export default async function ServicePage({ params }: PageProps) {
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3
-                className="text-2xl lg:text-3xl mt-auto mb-2 group-hover:text-[#EAB308] transition-colors duration-300"
+                className="text-2xl lg:text-3xl mt-auto mb-2 group-hover:text-[var(--accent-text)] transition-colors duration-300"
                 style={{ fontFamily: "borish" }}
               >
                 {rel.title}
               </h3>
-              <p className="text-xs opacity-45 lg:text-sm">{rel.tagline}</p>
-              <span className="text-[10px] tracking-widest uppercase text-[#EAB308] opacity-0 group-hover:opacity-100 transition-opacity duration-200 mt-4 lg:text-[13px]">
+              <p className="text-xs opacity-60 lg:text-sm">{rel.tagline}</p>
+              <span className="text-[10px] tracking-widest uppercase text-[var(--accent-text)] opacity-0 group-hover:opacity-100 transition-opacity duration-200 mt-4 lg:text-[13px]">
                 View →
               </span>
             </Link>
@@ -160,7 +160,7 @@ export default async function ServicePage({ params }: PageProps) {
         <div className="flex flex-col lg:flex-row lg:items-start gap-10 lg:gap-20">
           {/* heading */}
           <div className="lg:w-2/5">
-            <p className="text-xs tracking-[0.25em] uppercase opacity-40 mb-4 lg:text-sm">
+            <p className="text-xs tracking-[0.25em] uppercase opacity-60 mb-4 lg:text-sm">
               Interested?
             </p>
             <h2
@@ -168,7 +168,7 @@ export default async function ServicePage({ params }: PageProps) {
               style={{ fontFamily: "borish" }}
             >
               Let&apos;s build something with{" "}
-              <span className="text-[#EAB308]">{service.title}</span>
+              <span className="text-[var(--accent-text)]">{service.title}</span>
             </h2>
           </div>
 

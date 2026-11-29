@@ -22,14 +22,14 @@ export default function MainDock() {
         </DockIcon>
         <DockIcon
           className={`p-3 rounded-full transition ${
-            pathname.startsWith("/work") ? "bg-white" : "hover:bg-yellow-400"
+            pathname === "/work" || pathname.startsWith("/work/") ? "bg-white" : "hover:bg-yellow-400"
           }`}
         >
           <Link href="/work"> WORK</Link>
         </DockIcon>
         <DockIcon
           className={`p-3 rounded-full transition ${
-            pathname === "/solutions" ? "bg-white" : "hover:bg-yellow-400"
+            pathname === "/solutions" || pathname.startsWith("/solutions/") ? "bg-white" : "hover:bg-yellow-400"
           }`}
         >
           <Link href="/solutions"> SOLUTIONS</Link>

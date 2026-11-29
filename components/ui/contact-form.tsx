@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { gsap } from "gsap";
@@ -34,21 +33,19 @@ function FloatingLabel({
     >
       <motion.label
         htmlFor={id}
-        animate={
-          focused || filled
-            ? { y: -18, scale: 0.78, color: focused ? "#EAB308" : "#888" }
-            : { y: 0, scale: 1, color: "#888" }
-        }
+        animate={focused || filled ? { y: -18, scale: 0.78 } : { y: 0, scale: 1 }}
         transition={{ duration: 0.18, ease: "easeOut" }}
-        className="absolute left-0 top-2 text-sm origin-left pointer-events-none lg:text-base"
+        className={`absolute left-0 top-2 text-sm origin-left pointer-events-none transition-colors duration-200 lg:text-base ${
+          focused ? "text-[var(--accent-text)]" : "text-foreground/65"
+        }`}
         style={{ fontFamily: "Satoshi, sans-serif" }}
       >
         {label}
-        {required && <span className="text-[#EAB308] ml-0.5">*</span>}
+        {required && <span className="text-[var(--accent-text)] ml-0.5">*</span>}
       </motion.label>
       <div
         style={{
-          borderBottom: `1px solid ${focused ? "#EAB308" : "#444"}`,
+          borderBottom: `1px solid ${focused ? "#EAB308" : "hsl(var(--foreground) / 0.45)"}`,
           transition: "border-color 0.2s ease",
         }}
       >
@@ -59,10 +56,20 @@ function FloatingLabel({
 }
 
 export default function ContactForm() {
-  const searchParams = useSearchParams();
-  const preServices = sanitizeServices(searchParams.get("services")?.split(",") ?? []);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
 
-  const [selected, setSelected] = useState<Set<string>>(new Set(preServices));
+  // Pre-select services from ?services=a,b (links from the solutions pages).
+  // Read after mount rather than with useSearchParams, so the form renders on
+  // the server and the page doesn't jump when it hydrates.
+  const [prefersCall, setPrefersCall] = useState(false);
+  const [tz, setTz] = useState("");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const pre = sanitizeServices(params.get("services")?.split(",") ?? []);
+    if (pre.length) setSelected(new Set(pre));
+    if (params.get("call") === "1") setPrefersCall(true);
+    setTz(Intl.DateTimeFormat().resolvedOptions().timeZone ?? "");
+  }, []);
   const formRef = useRef<HTMLDivElement>(null);
   const [isPending, setIsPending] = useState(false);
   const [state, setState] = useState<ContactFormState | null>(null);
@@ -116,12 +123,12 @@ export default function ContactForm() {
         >
           THANK YOU.
         </h3>
-        <p className="text-base opacity-55 leading-relaxed max-w-sm lg:text-lg">
+        <p className="text-base opacity-70 leading-relaxed max-w-sm lg:text-lg">
           Your message is in. We&apos;ll get back to you within 24 hours — usually sooner.
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase border-b border-foreground/30 pb-1 w-fit hover:border-[#EAB308] hover:text-[#EAB308] transition-colors duration-200 lg:text-sm"
+          className="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase border-b border-foreground/30 pb-1 w-fit hover:border-[#EAB308] hover:text-[var(--accent-text)] transition-colors duration-200 lg:text-sm"
         >
           ← Back to home
         </Link>
@@ -130,7 +137,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div ref={formRef}>
+    <div ref={formRef} id="brief" className="scroll-mt-28">
       <form
         onSubmit={handleSubmit}
         className="relative flex flex-col gap-10"
@@ -141,6 +148,7 @@ export default function ContactForm() {
           <label htmlFor="website">Website</label>
           <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
+        <input type="hidden" name="tz" value={tz} />
         {/* row 1: name + email */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
           <div className="cf-field">
@@ -204,7 +212,7 @@ export default function ContactForm() {
 
         {/* services pill select */}
         <div className="cf-field flex flex-col gap-3">
-          <p className="text-[10px] tracking-[0.22em] uppercase opacity-40 lg:text-[13px]">
+          <p className="text-[10px] tracking-[0.22em] uppercase opacity-60 lg:text-[13px]">
             Services interested in
           </p>
           <div className="flex flex-wrap gap-2">
@@ -238,11 +246,11 @@ export default function ContactForm() {
         <div className="cf-field">
           <label
             htmlFor="budget"
-            className="block text-[10px] tracking-[0.22em] uppercase opacity-40 mb-3 lg:text-[13px]"
+            className="block text-[10px] tracking-[0.22em] uppercase opacity-60 mb-3 lg:text-[13px]"
           >
             Budget Range
           </label>
-          <div style={{ borderBottom: "1px solid #444" }}>
+          <div style={{ borderBottom: "1px solid hsl(var(--foreground) / 0.45)" }}>
             <select
               id="budget"
               name="budget"
@@ -267,11 +275,11 @@ export default function ContactForm() {
         <div className="cf-field">
           <label
             htmlFor="timeline"
-            className="block text-[10px] tracking-[0.22em] uppercase opacity-40 mb-3 lg:text-[13px]"
+            className="block text-[10px] tracking-[0.22em] uppercase opacity-60 mb-3 lg:text-[13px]"
           >
             Timeline
           </label>
-          <div style={{ borderBottom: "1px solid #444" }}>
+          <div style={{ borderBottom: "1px solid hsl(var(--foreground) / 0.45)" }}>
             <select
               id="timeline"
               name="timeline"
@@ -312,7 +320,28 @@ export default function ContactForm() {
           </FloatingLabel>
         </div>
 
+        {/* call preference */}
+        <div className="cf-field">
+          <label htmlFor="call" className="inline-flex items-center gap-3 text-sm lg:text-base">
+            <input
+              id="call"
+              name="call"
+              type="checkbox"
+              value="yes"
+              checked={prefersCall}
+              onChange={(e) => setPrefersCall(e.target.checked)}
+              disabled={isPending}
+              className="h-5 w-5 accent-[#EAB308]"
+            />
+            I&apos;d rather talk it through on a call
+          </label>
+          <p className="text-xs opacity-70 mt-2 pl-8 lg:text-sm">
+            We&apos;ll suggest times that suit your time zone.
+          </p>
+        </div>
+
         {/* error */}
+        <div aria-live="polite" role="status">
         <AnimatePresence>
           {state?.error && (
             <motion.p
@@ -325,13 +354,14 @@ export default function ContactForm() {
             </motion.p>
           )}
         </AnimatePresence>
+        </div>
 
         {/* submit */}
         <div className="cf-field">
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex items-center gap-3 text-xs tracking-[0.22em] uppercase border border-foreground/30 px-6 py-3 hover:border-[#EAB308] hover:text-[#EAB308] transition-all duration-250 disabled:opacity-40 disabled:pointer-events-none lg:text-sm"
+            className="inline-flex items-center gap-3 text-xs tracking-[0.22em] uppercase border border-foreground/30 px-6 py-3 hover:border-[#EAB308] hover:text-[var(--accent-text)] transition-all duration-250 disabled:opacity-40 disabled:pointer-events-none lg:text-sm"
           >
             {isPending ? (
               <>

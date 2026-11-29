@@ -50,12 +50,34 @@ export default function Testimonials() {
 
   const go = useCallback((i: number) => setIndex((i + total) % total), [total]);
 
-  // Auto-advance, unless the visitor is reading (hover/focus) or prefers less motion.
+  // Only run autoplay while the carousel is on screen and the tab is visible,
+  // so it does no work (timers, re-renders, animations) when nobody can see it.
+  const [offscreen, setOffscreen] = useState(true);
   useEffect(() => {
-    if (reduce || paused) return;
+    const el = sectionRef.current;
+    if (!el) return;
+    let inView = false;
+    const update = () => setOffscreen(!inView || document.hidden);
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    });
+    io.observe(el);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
+  const idle = paused || offscreen;
+
+  // Auto-advance, unless the visitor is reading (hover/focus), it's off
+  // screen, or they prefer less motion.
+  useEffect(() => {
+    if (reduce || idle) return;
     const id = setTimeout(() => go(index + 1), AUTOPLAY_MS);
     return () => clearTimeout(id);
-  }, [index, paused, reduce, go]);
+  }, [index, idle, reduce, go]);
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "ArrowRight") go(index + 1);
@@ -92,7 +114,7 @@ export default function Testimonials() {
             </p>
             <p className="leading-none tabular-nums" style={{ fontFamily: "borish" }}>
               <span className="text-[clamp(3.5rem,7vw,96px)] text-[#EAB308]">{pad(index + 1)}</span>
-              <span className="text-[clamp(1.5rem,2.5vw,36px)] text-white/35"> / {pad(total)}</span>
+              <span className="text-[clamp(1.5rem,2.5vw,36px)] text-white/60"> / {pad(total)}</span>
             </p>
           </div>
 
@@ -188,9 +210,9 @@ export default function Testimonials() {
                     key={i === index ? `active-${index}` : `idle-${i}`}
                     className="block h-full bg-[#EAB308] origin-left"
                     style={{
-                      transform: i < index || (i === index && (reduce || paused)) ? "scaleX(1)" : "scaleX(0)",
+                      transform: i < index || (i === index && (reduce || idle)) ? "scaleX(1)" : "scaleX(0)",
                       animation:
-                        i === index && !reduce && !paused
+                        i === index && !reduce && !idle
                           ? `testimonial-progress ${AUTOPLAY_MS}ms linear forwards`
                           : undefined,
                     }}

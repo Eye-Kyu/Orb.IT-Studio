@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import ContactHeroAndLayout from "@/components/ui/contact-hero-layout";
 
 export const metadata: Metadata = {
@@ -20,9 +19,7 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <main id="main" className="w-full overflow-x-hidden">
-      <Suspense>
-        <ContactHeroAndLayout />
-      </Suspense>
+      <ContactHeroAndLayout />
     </main>
   );
 }

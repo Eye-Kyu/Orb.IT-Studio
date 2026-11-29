@@ -72,7 +72,7 @@ export default function AgencyValues() {
 
   return (
     <section ref={containerRef} className="px-4 lg:px-14 py-16 lg:py-24">
-      <p className="av-label text-[10px] tracking-[0.25em] uppercase opacity-40 mb-10 lg:text-[13px]">
+      <p className="av-label text-[10px] tracking-[0.25em] uppercase opacity-60 mb-10 lg:text-[13px]">
         What We Stand For
       </p>
 
@@ -88,13 +88,13 @@ export default function AgencyValues() {
               style={{ fontFamily: "borish" }}
             >
               {value.name}
-              <span className="text-[#EAB308] ml-2 text-2xl lg:text-3xl align-middle">
+              <span className="text-[var(--accent-text)] ml-2 text-2xl lg:text-3xl align-middle">
                 ·
               </span>
             </h3>
 
             {/* description */}
-            <p className="text-base lg:text-xl opacity-50 lg:ml-auto lg:w-1/2 leading-snug">
+            <p className="text-base lg:text-xl opacity-70 lg:ml-auto lg:w-1/2 leading-snug">
               {value.description}
             </p>
           </div>

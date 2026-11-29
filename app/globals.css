@@ -16,38 +16,47 @@
   --brand: #EAB308;
   --brand-teal: #004238;
   --brand-ember: #F15A22;
-  --brand-lagoon: #0d9488;
+  --brand-lagoon: #0f766e; /* teal-700: 5.5:1 on white */
+  --accent-text: #a16207; /* brand yellow is 1.9:1 on white; use amber-700 for text */
+  --rule: #ebbc0097; /* yellow hairline (was Radix yellow-a6) */
   color-scheme: light;
 }
 @font-face {
   font-display: swap;
   font-family: borish;
-  src: url(./fonts/Borish.ttf);
+  src: url(./fonts/Borish.woff2) format("woff2"),
+    url(./fonts/Borish.ttf) format("truetype");
 }
 @font-face {
   font-display: swap;
   font-family: Outfit;
-  src: url(./fonts/Outfit_Complete/Fonts/OTF/Outfit-Thin.otf);
+  src: url(./fonts/Outfit_Complete/Fonts/WEB/fonts/Outfit-Thin.woff2) format("woff2"),
+    url(./fonts/Outfit_Complete/Fonts/OTF/Outfit-Thin.otf) format("opentype");
 }
 @font-face {
   font-display: swap;
   font-family: paragraphs;
-  src: url(./fonts/Melodrama_Complete/Fonts/OTF/Melodrama-Light.otf);
+  src: url(./fonts/Melodrama_Complete/Fonts/WEB/fonts/Melodrama-Light.woff2) format("woff2"),
+    url(./fonts/Melodrama_Complete/Fonts/OTF/Melodrama-Light.otf) format("opentype");
 }
 @font-face {
   font-display: swap;
   font-family: Satoshi;
-  src: url(./fonts/Satoshi_Complete/Satoshi_Complete/Fonts/OTF/Satoshi-Light.otf);
+  src: url(./fonts/Satoshi_Complete/Satoshi_Complete/Fonts/WEB/fonts/Satoshi-Light.woff2) format("woff2"),
+    url(./fonts/Satoshi_Complete/Satoshi_Complete/Fonts/OTF/Satoshi-Light.otf) format("opentype");
 }
 @font-face {
   font-display: swap;
   font-family: Logo-font;
-  src: url(./fonts/Audiowide/Audiowide-Regular.ttf);
+  src: url(./fonts/Audiowide/Audiowide-Regular.woff2) format("woff2"),
+    url(./fonts/Audiowide/Audiowide-Regular.ttf) format("truetype");
 }
 
 .dark {
   --background: 240 3% 11%;
   --foreground: 0 0% 93%;
+  --accent-text: #EAB308;
+  --rule: #fec40046;
   --hovered: #e756a6;
   --brand-lagoon: #2dd4bf;
   color-scheme: dark;
@@ -59,6 +68,8 @@
   :root:not(.light):not(.dark) {
     --background: 240 3% 11%;
     --foreground: 0 0% 93%;
+    --accent-text: #EAB308;
+    --rule: #fec40046;
     --brand-lagoon: #2dd4bf;
     color-scheme: dark;
   }
@@ -384,6 +395,10 @@ select option {
 /* Prevent w-screen from causing horizontal scroll when scrollbar is visible */
 html {
   overflow-x: hidden;
+  /* WCAG 2.4.11: keep focused elements clear of the fixed top bar and the
+     bottom navigation dock when the browser scrolls them into view. */
+  scroll-padding-top: 6rem;
+  scroll-padding-bottom: 6rem;
 }
 
 /* Responsive modal container */
@@ -404,4 +419,40 @@ html {
 @keyframes testimonial-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+
+/* Custom cursor (components/ui/cursor.tsx adds .custom-cursor on fine-pointer
+   devices). Hide the native cursor everywhere — links, buttons, selects and
+   inputs included — so the custom one is the only pointer on screen. */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+/* Scroll reveals without GSAP (components/ui/use-reveal.ts marks the root
+   with data-revealed). Only hidden when JS is running (html.js-reveal) and
+   the visitor allows motion; otherwise everything is simply visible.
+   Timings mirror the old GSAP versions (power3 ≈ cubic-bezier below). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-reveal .reveal-root:not([data-revealed]) .reveal-up {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  html.js-reveal .reveal-root:not([data-revealed]) .reveal-fade {
+    opacity: 0;
+  }
+  html.js-reveal .reveal-root:not([data-revealed]) .reveal-clip {
+    clip-path: inset(0 100% 0 0);
+  }
+  html.js-reveal .reveal-root .reveal-up {
+    transition: opacity 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) var(--reveal-delay, 0s),
+      transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) var(--reveal-delay, 0s);
+  }
+  html.js-reveal .reveal-root .reveal-fade {
+    transition: opacity 0.7s ease var(--reveal-delay, 0.5s);
+  }
+  html.js-reveal .reveal-root .reveal-clip {
+    clip-path: inset(0 0% 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.645, 0.045, 0.355, 1) var(--reveal-delay, 0s);
+  }
 }

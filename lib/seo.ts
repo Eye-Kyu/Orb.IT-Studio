@@ -7,9 +7,9 @@ import type { CaseStudy } from "@/lib/work-data";
 export const SITE = {
   url: "https://studiomizani.com",
   name: "Studio Mizani",
-  tagline: "Web Design, Branding & App Development in Nairobi",
+  tagline: "Design & Engineering Studio in Nairobi, for Teams Worldwide",
   description:
-    "Studio Mizani is a founder-led design and tech studio in Nairobi, Kenya. We design and build websites, brands, web apps and mobile apps for businesses in Kenya and worldwide.",
+    "Studio Mizani is a founder-led design and engineering studio based in Nairobi, Kenya, working with teams around the world. We design and build brands, websites, web apps and mobile apps.",
   email: "hello@studiomizani.com",
   city: "Nairobi",
   country: "KE",
@@ -88,7 +88,7 @@ export function organizationSchema() {
         url: SITE.url,
         name: SITE.name,
         publisher: { "@id": ORG_ID },
-        inLanguage: "en-KE",
+        inLanguage: "en",
       },
     ],
   };
@@ -113,7 +113,7 @@ export function serviceSchema(slug: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `${titleCase(s.title)} in Nairobi`,
+    name: titleCase(s.title),
     serviceType: titleCase(s.title),
     description: s.description,
     url: `${SITE.url}/solutions/${s.slug}`,
@@ -134,8 +134,40 @@ export function caseStudySchema(c: CaseStudy) {
     creator: { "@id": ORG_ID },
     about: c.sector,
     keywords: c.stack.join(", "),
-    ...(c.image ? { image: `${SITE.url}${c.image}` } : {}),
+    ...(c.image || c.gallery?.[0]
+      ? { image: [c.image, ...(c.gallery ?? []).map((g) => g.src)].filter(Boolean).map((src) => `${SITE.url}${src}`) }
+      : {}),
     ...(c.liveUrl ? { sameAs: c.liveUrl } : {}),
+  };
+}
+
+export function articleSchema(a: { slug: string; title: string; dek: string; date: string; tags: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.dek,
+    datePublished: a.date,
+    dateModified: a.date,
+    keywords: a.tags.join(", "),
+    url: `${SITE.url}/insights/${a.slug}`,
+    mainEntityOfPage: `${SITE.url}/insights/${a.slug}`,
+    image: `${SITE.url}/opengraph-image`,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    inLanguage: "en",
+  };
+}
+
+export function faqSchema(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
 }
 

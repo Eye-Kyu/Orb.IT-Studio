@@ -21,7 +21,7 @@ export const services: Service[] = [
     tagline: "Websites that work as hard as you do.",
     description:
       "We build custom, mobile-friendly websites that are fast, functional, and SEO-ready. Our web design and development services blend modern design with clean code to deliver high-performing websites tailored to your business goals. Whether you need a company site, portfolio, or e-commerce platform — we'll help you stand out online.",
-    img: "/static/web-dev.png",
+    img: "/static/web-dev.webp",
     subservices: [
       "E-commerce websites",
       "Website redesign",

@@ -30,7 +30,7 @@ export default function ServiceSelector({ preSelected }: ServiceSelectorProps) {
 
   return (
     <div className="w-full">
-      <p className="text-xs tracking-[0.25em] uppercase opacity-50 mb-5 lg:text-sm">
+      <p className="text-xs tracking-[0.25em] uppercase opacity-70 mb-5 lg:text-sm">
         What do you need?
       </p>
 
@@ -77,7 +77,7 @@ export default function ServiceSelector({ preSelected }: ServiceSelectorProps) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
         <motion.div
           animate={{ opacity: selected.size > 0 ? 1 : 0.3 }}
-          className="text-xs tracking-wide opacity-50 flex-1 lg:text-sm"
+          className="text-xs tracking-wide opacity-70 flex-1 lg:text-sm"
         >
           {selected.size > 0 ? (
             <>
@@ -104,7 +104,7 @@ export default function ServiceSelector({ preSelected }: ServiceSelectorProps) {
             inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase px-6 py-3 border transition-all duration-250
             ${
               selected.size > 0
-                ? "border-[#EAB308] text-[#EAB308] hover:bg-[#EAB308] hover:text-[#171717]"
+                ? "border-[#EAB308] text-[var(--accent-text)] hover:bg-[#EAB308] hover:text-[#171717]"
                 : "border-foreground/15 text-foreground/20 pointer-events-none"
             }
            lg:text-sm`}

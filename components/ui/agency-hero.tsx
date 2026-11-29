@@ -94,8 +94,8 @@ export default function AgencyHero() {
       />
 
       {/* top bar */}
-      <div className="ah-topbar flex items-center justify-between px-4 lg:px-14 pt-8 lg:pt-12 text-[10px] tracking-[0.25em] uppercase opacity-40 lg:text-[13px]">
-        <span>Nairobi, Kenya</span>
+      <div className="ah-topbar flex items-center justify-between px-4 lg:px-14 pt-8 lg:pt-12 text-[10px] tracking-[0.25em] uppercase opacity-60 lg:text-[13px]">
+        <span>Nairobi, Kenya · Worldwide</span>
         <span>Est. 2020</span>
       </div>
 
@@ -115,13 +115,13 @@ export default function AgencyHero() {
 
       {/* bottom: tagline + scroll indicator */}
       <div className="px-4 lg:px-14 pb-10 lg:pb-14 flex items-end justify-between">
-        <p className="ah-tagline text-base lg:text-lg opacity-50 leading-snug max-w-xs">
+        <p className="ah-tagline text-base lg:text-lg opacity-70 leading-snug max-w-xs">
           Engineers. Designers.<br />
           Builders of tomorrow.
         </p>
 
         {/* scroll indicator */}
-        <div className="hidden lg:flex flex-col items-center gap-2 opacity-35">
+        <div aria-hidden className="hidden lg:flex flex-col items-center gap-2 opacity-35">
           <span className="text-[10px] tracking-[0.2em] uppercase rotate-90 mb-3 lg:text-[13px]">
             scroll
           </span>

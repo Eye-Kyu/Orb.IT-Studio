@@ -1,47 +1,38 @@
 "use client";
-import { ReactLenis, useLenis } from "lenis/react";
+import { ReactLenis } from "lenis/react";
 import { ReactNode, useEffect, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollProps {
   children: ReactNode;
 }
 
-// Keeps ScrollTrigger's scroll position in sync with Lenis virtual scroll.
-function ScrollTriggerSync() {
-  useLenis(() => {
-    ScrollTrigger.update();
-  });
-  return null;
-}
-
+// Smooth (Lenis) scrolling for mouse and trackpad users only. Touch screens
+// already scroll smoothly and natively, and people who've asked for less
+// motion get native scrolling too.
+//
+// No GSAP here: Lenis scrolls the real window, so pages that use
+// ScrollTrigger still receive normal scroll events, and pages that don't
+// use GSAP no longer load it.
 function SmoothScroll({ children }: SmoothScrollProps) {
-  const [reduced, setReduced] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setEnabled(fine.matches && !reduced.matches);
+    update();
+    fine.addEventListener("change", update);
+    reduced.addEventListener("change", update);
+    return () => {
+      fine.removeEventListener("change", update);
+      reduced.removeEventListener("change", update);
+    };
   }, []);
 
-  // Native scrolling for people who've asked for less motion.
-  if (reduced) return <>{children}</>;
+  if (!enabled) return <>{children}</>;
 
   return (
-    <ReactLenis
-      root
-      options={{
-        lerp: 0.1,
-        duration: 1.2,
-        syncTouch: true,
-      }}
-    >
-      <ScrollTriggerSync />
+    <ReactLenis root options={{ lerp: 0.1, duration: 1.2 }}>
       {children}
     </ReactLenis>
   );
