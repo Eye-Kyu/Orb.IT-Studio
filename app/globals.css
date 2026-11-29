@@ -24,7 +24,8 @@
 @font-face {
   font-display: swap;
   font-family: borish;
-  src: url(./fonts/Borish.ttf);
+  src: url(./fonts/Borish.woff2) format("woff2"),
+    url(./fonts/Borish.ttf) format("truetype");
 }
 @font-face {
   font-display: swap;
@@ -47,7 +48,8 @@
 @font-face {
   font-display: swap;
   font-family: Logo-font;
-  src: url(./fonts/Audiowide/Audiowide-Regular.ttf);
+  src: url(./fonts/Audiowide/Audiowide-Regular.woff2) format("woff2"),
+    url(./fonts/Audiowide/Audiowide-Regular.ttf) format("truetype");
 }
 
 .dark {
