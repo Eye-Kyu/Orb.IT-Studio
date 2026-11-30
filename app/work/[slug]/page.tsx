@@ -95,16 +95,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
               Visit live site <span aria-hidden>↗</span>
             </a>
           )}
-          {c.repoUrl && (
-            <a
-              href={c.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase border border-foreground/30 px-5 py-3 hover:border-[#EAB308] hover:text-[var(--accent-text)] transition-colors lg:text-sm"
-            >
-              See the code <span aria-hidden>↗</span>
-            </a>
-          )}
         </div>
       </section>
 

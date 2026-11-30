@@ -456,3 +456,18 @@ html.custom-cursor * {
     transition: clip-path 1.2s cubic-bezier(0.645, 0.045, 0.355, 1) var(--reveal-delay, 0s);
   }
 }
+
+/* ONE STUDIO cards (components/ui/divs.tsx). The scattered start position is
+   pure CSS so the server-rendered first paint matches where GSAP's scroll
+   animation begins; --k shrinks the scatter on small screens. With reduced
+   motion there is no animation: the cards simply sit in their final stack. */
+.studio-card {
+  transform: translate(-50%, -50%) translate(calc(var(--x) * var(--k)), calc(var(--y) * var(--k)))
+    rotate(var(--r)) scale(0.92);
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-card {
+    transform: translate(-50%, -50%) translate(calc(var(--sx) * var(--k)), calc(var(--sy) * var(--k)))
+      rotate(var(--sr)) !important;
+  }
+}

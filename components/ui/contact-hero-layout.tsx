@@ -142,7 +142,6 @@ export default function ContactHeroAndLayout() {
               Where
             </p>
             <p className="text-sm opacity-60 lg:text-base">Nairobi, Kenya</p>
-            <p className="text-xs opacity-60 mb-3 lg:text-sm">Working with teams worldwide</p>
             <NairobiClock />
           </div>
 

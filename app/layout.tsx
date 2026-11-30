@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://studiomizani.com"),
   title: {
-    default: "Studio Mizani | Design & Engineering Studio in Nairobi, for Teams Worldwide",
+    default: "Studio Mizani | Design & Engineering Studio in Nairobi",
     template: "%s | Studio Mizani",
   },
   description:
@@ -73,16 +73,16 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: "https://studiomizani.com",
     siteName: "Studio Mizani",
-    title: "Studio Mizani | Design & Engineering Studio in Nairobi, for Teams Worldwide",
+    title: "Studio Mizani | Design & Engineering Studio in Nairobi",
     description:
-      "Brands, websites and products, designed and built by a founder-led studio in Nairobi for teams around the world.",
+      "Brands, websites and products, designed and built by a founder-led studio in Nairobi.",
     // Image is supplied automatically by app/opengraph-image.tsx
   },
   twitter: {
     card: "summary_large_image",
-    title: "Studio Mizani | Design & Engineering Studio in Nairobi, for Teams Worldwide",
+    title: "Studio Mizani | Design & Engineering Studio in Nairobi",
     description:
-      "Brands, websites and products, designed and built by a founder-led studio in Nairobi for teams around the world.",
+      "Brands, websites and products, designed and built by a founder-led studio in Nairobi.",
     // Image is supplied automatically by app/opengraph-image.tsx
     creator: "@studiomizan",
   },

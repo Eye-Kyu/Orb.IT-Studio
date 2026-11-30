@@ -27,18 +27,18 @@ export default function Home() {
 
       <section className="py-24 lg:py-40 -mt-[80px] relative">
         <Orby>
-          A design and engineering studio in Nairobi, working with teams
-          around the world. We build the brands, websites and products that
-          make people stop scrolling — and start buying.
+          A design and engineering studio in Nairobi. We build the brands,
+          websites and products that make people stop scrolling — and start
+          buying.
         </Orby>
       </section>
 
       <section className="py-16 lg:py-28">
         <Madividi heading="ONE STUDIO. NO HAND-OFFS.">
           At <span className="underlining">Studio Mizani</span> the person you
-          brief is the person who designs and builds. From an export logistics
-          platform to a school management system, every project goes from
-          sketch to launch in the same hands.
+          brief is the person who designs and builds it. From an export-logistics
+          site to a seller-checking app, every project goes from first sketch to
+          launch in the same hands.
         </Madividi>
       </section>
 

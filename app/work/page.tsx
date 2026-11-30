@@ -7,10 +7,10 @@ import BookCall from "@/components/ui/book-call";
 export const metadata: Metadata = {
   title: "Portfolio — Websites, Apps & Products",
   description:
-    "Case studies from Studio Mizani: websites, web apps, platforms and our own products, designed and built in Nairobi for clients and markets around the world.",
+    "Case studies from Studio Mizani: websites, web apps, platforms and our own products, designed and built in Nairobi for clients across logistics, retail, education and more.",
   openGraph: {
     title: "Work | Studio Mizani",
-    description: "Websites, platforms and products, built in Nairobi for markets worldwide.",
+    description: "Websites, platforms and products, designed and built in Nairobi.",
     url: "https://studiomizani.com/work",
   },
   alternates: { canonical: "https://studiomizani.com/work" },
@@ -35,8 +35,8 @@ export default function WorkIndex() {
           THE WORK.
         </h1>
         <p className="max-w-xl mt-8 text-base lg:text-lg opacity-75 leading-relaxed">
-          No stock mock-ups. Real sites and products, live or in active development, for clients and
-          markets from Nairobi to the rest of the world — every one designed and built in our studio.
+          No stock mock-ups. Real sites and products, live or in active development, for clients across
+          logistics, retail, education and more — every one designed and built in our studio.
         </p>
       </section>
 

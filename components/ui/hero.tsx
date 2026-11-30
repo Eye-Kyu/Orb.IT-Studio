@@ -402,7 +402,7 @@ export default function Landingpage({ lines }: LandingpageProps) {
           >
             {/* Visible, keyword-bearing part of the h1 — tells search engines what the studio is */}
             <span className="block text-[11px] lg:text-sm tracking-[0.3em] uppercase mb-2 lg:mb-4 opacity-80">
-              Studio Mizani · Web design, branding &amp; apps · Nairobi, for teams worldwide{" "}
+              Studio Mizani · Web design, branding &amp; apps · Nairobi{" "}
             </span>
             {lines.map((line, lineIdx) => (
               <span key={lineIdx} className="block">

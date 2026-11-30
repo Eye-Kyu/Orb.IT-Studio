@@ -11,11 +11,11 @@ import Team from "@/components/ui/team";
 export const metadata: Metadata = {
   title: "About — Founder-Led Design & Engineering Studio, Nairobi",
   description:
-    "Studio Mizani is a founder-led design and engineering studio in Nairobi, working with teams worldwide. Work directly with the person who builds your product, backed by a bench of hand-picked specialists.",
+    "Studio Mizani is a founder-led design and engineering studio in Nairobi. Work directly with the person who builds your product, backed by a bench of hand-picked specialists.",
   openGraph: {
     title: "Our Agency | Studio Mizani",
     description:
-      "A founder-led design and engineering studio in Nairobi, working with teams worldwide.",
+      "A founder-led design and engineering studio in Nairobi, backed by a bench of hand-picked specialists.",
     url: "https://studiomizani.com/agency",
   },
   alternates: {
