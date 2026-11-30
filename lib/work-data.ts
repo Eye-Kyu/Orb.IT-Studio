@@ -1,5 +1,6 @@
-// Case studies — sourced from the public GitHub portfolio (github.com/Eye-Kyu)
-// and the live deployments. Everything here is factual about what was built.
+// Case studies — written from each project's code, docs and live deployment.
+// Everything here is factual about what was built. No links to source code:
+// the work is shown, not the repositories.
 //
 // OUTCOMES — real numbers only, from the client. Each shows as a big figure
 // with a label, e.g. { value: "3×", label: "quote requests in month one" }.
@@ -32,7 +33,6 @@ export interface CaseStudy {
   image?: string; // screenshot in /public/work
   accent: string; // brand colour used for the cover when there's no image
   liveUrl?: string;
-  repoUrl?: string;
   /** Client work, or a product the studio built itself. */
   kind: "client" | "product";
   /** Where the work reaches, for cross-border projects (shown on cards). */
@@ -117,7 +117,6 @@ export const caseStudies: CaseStudy[] = [
     image: "/work/turf-gong.png",
     accent: "#15803d",
     liveUrl: "https://turf-gong.vercel.app",
-    repoUrl: "https://github.com/Eye-Kyu/Fantasy-Turf",
     kind: "client",
     decisions: [
       {
@@ -171,7 +170,6 @@ export const caseStudies: CaseStudy[] = [
     image: "/work/bravair.png",
     accent: "#1e2a78",
     liveUrl: "https://sky-fresh-logistics.vercel.app",
-    repoUrl: "https://github.com/Eye-Kyu/SkyFreshLogistics",
     kind: "client",
     reach: "Buyers worldwide",
     decisions: [
@@ -194,6 +192,74 @@ export const caseStudies: CaseStudy[] = [
         alt: "Bravair trust page",
         caption: "The trust page: the commitments Bravair makes on every shipment.",
         device: "desktop",
+      },
+    ],
+    outcomes: [],
+    featured: true,
+  },
+  {
+    slug: "chekit",
+    client: "ChekIt",
+    title: "Check a seller before you pay",
+    sector: "Consumer trust",
+    year: "2026",
+    services: ["app-development", "web-design"],
+    summary:
+      "A lookup that tells buyers whether a seller on social media is a verified business or has been reported, before they send an M-Pesa payment.",
+    challenge:
+      "More and more shopping happens through Instagram, TikTok and WhatsApp, and buyers have no way to tell a real shop from a copycat account. Any fix had to be fair to honest sellers too: one angry report can't be allowed to brand a business a scammer.",
+    approach: [
+      "One search box that accepts whatever the buyer has: a phone number, an M-Pesa till or paybill, an @handle or a profile link.",
+      "Verified businesses show their verification level; sellers with upheld reports are clearly marked, in careful wording.",
+      "Lookalike handles are matched back to the verified shop they imitate (\"Did you mean…?\").",
+      "Reports come with evidence and go to human moderators; reported sellers get a right of reply.",
+    ],
+    built: [
+      "Public lookup and report form with screenshot evidence",
+      "Moderation console for reviewing reports and verifying businesses (internal)",
+      "Identifier graph linking a seller's numbers, tills and handles",
+      "Append-only audit log of every moderation decision",
+    ],
+    stack: ["Next.js 16", "NestJS", "PostgreSQL (Supabase)", "Zod", "Turborepo"],
+    image: "/work/chekit.webp",
+    accent: "#0f766e",
+    kind: "product",
+    decisions: [
+      {
+        title: "A report is not a verdict",
+        why: "Pending reports never change a seller's public status; only reports upheld by a moderator count, and the wording never says \"scam\".",
+      },
+      {
+        title: "One number, one identity",
+        why: "Phones, tills and handles are stored in one canonical form, so \"0712…\" and \"+254712…\" find the same seller, as do \"@Shop\" and \"@shop\".",
+      },
+      {
+        title: "Evidence without the location",
+        why: "Uploaded screenshots are checked from their bytes and stripped of GPS and other hidden metadata before they're stored.",
+      },
+      {
+        title: "Reporters stay private",
+        why: "A reporter's phone number is never stored in plain text: a keyed hash stops spam, and an encrypted copy lets only moderators follow up.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/work/chekit/verified.webp",
+        alt: "ChekIt showing a verified shop, level 2",
+        caption: "A verified shop: its level, and the till, phone and handle that belong to it.",
+        device: "mobile",
+      },
+      {
+        src: "/work/chekit/copycat.webp",
+        alt: "ChekIt flagging a copycat Instagram handle",
+        caption: "A copycat handle, flagged and matched back to the real shop.",
+        device: "mobile",
+      },
+      {
+        src: "/work/chekit/reply.webp",
+        alt: "ChekIt showing a reported seller with the seller's response",
+        caption: "Sellers get a right of reply under any upheld report.",
+        device: "mobile",
       },
     ],
     outcomes: [],
@@ -226,7 +292,6 @@ export const caseStudies: CaseStudy[] = [
     image: "/work/wanderer-tribe.png",
     accent: "#0f766e",
     liveUrl: "https://tribe-wander.vercel.app",
-    repoUrl: "https://github.com/Eye-Kyu/Wanderer-Tribe",
     kind: "client",
     reach: "Journeys across Africa, Asia & the Middle East",
     decisions: [
@@ -240,7 +305,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     outcomes: [],
-    featured: true,
+    featured: false,
   },
   {
     slug: "county-supermarket",
@@ -267,7 +332,6 @@ export const caseStudies: CaseStudy[] = [
     image: "/work/county-supermarket.png",
     accent: "#b91c1c",
     liveUrl: "https://county-supermarket.vercel.app",
-    repoUrl: "https://github.com/Eye-Kyu/County-supermarket",
     kind: "client",
     decisions: [
       {
@@ -307,7 +371,6 @@ export const caseStudies: CaseStudy[] = [
     image: "/work/school-manager.png",
     accent: "#4338ca",
     liveUrl: "https://school-management-web-teal.vercel.app",
-    repoUrl: "https://github.com/Eye-Kyu/School-Management",
     kind: "client",
     decisions: [
       {
@@ -414,7 +477,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     stack: ["React 19", "Vite", "TypeScript", "Tailwind CSS", "Hono", "PostgreSQL", "Drizzle ORM", "Better Auth"],
     accent: "#334155",
-    repoUrl: "https://github.com/Eye-Kyu/propertyos",
     kind: "product",
     decisions: [
       {
@@ -454,7 +516,6 @@ export const caseStudies: CaseStudy[] = [
     built: ["Portfolio galleries", "About and booking contact"],
     stack: ["JavaScript", "HTML", "CSS"],
     accent: "#a16207",
-    repoUrl: "https://github.com/Eye-Kyu/Mwakie-Visuals",
     kind: "client",
     outcomes: [],
     featured: false,
@@ -477,7 +538,6 @@ export const caseStudies: CaseStudy[] = [
     built: ["Product scanning", "Cart and checkout flow"],
     stack: ["React", "JavaScript"],
     accent: "#047857",
-    repoUrl: "https://github.com/Eye-Kyu/Smart-POS",
     kind: "client",
     outcomes: [],
     featured: false,
@@ -496,7 +556,6 @@ export const caseStudies: CaseStudy[] = [
     built: ["Fleet catalogue", "Booking with card payments via Stripe"],
     stack: ["React", "JavaScript", "Stripe"],
     accent: "#1d4ed8",
-    repoUrl: "https://github.com/Eye-Kyu/Fleetstar-Cars",
     kind: "client",
     outcomes: [],
     featured: false,
