@@ -36,9 +36,9 @@ export default function Home() {
       <section className="py-16 lg:py-28">
         <Madividi heading="ONE STUDIO. NO HAND-OFFS.">
           At <span className="underlining">Studio Mizani</span> the person you
-          brief is the person who designs and builds. From an export logistics
-          platform to a school management system, every project goes from
-          sketch to launch in the same hands.
+          brief is the person who designs and builds it. From an export-logistics
+          site to a seller-checking app, every project goes from first sketch to
+          launch in the same hands.
         </Madividi>
       </section>
 
