@@ -27,9 +27,9 @@ export default function Home() {
 
       <section className="py-24 lg:py-40 -mt-[80px] relative">
         <Orby>
-          A design and engineering studio in Nairobi, working with teams
-          around the world. We build the brands, websites and products that
-          make people stop scrolling — and start buying.
+          A design and engineering studio in Nairobi. We build the brands,
+          websites and products that make people stop scrolling — and start
+          buying.
         </Orby>
       </section>
 

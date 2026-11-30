@@ -47,7 +47,7 @@ export default function Footer() {
 
             <div className="flex flex-col gap-1">
               <p className="text-sm opacity-70 lg:text-base">Nairobi, Kenya</p>
-              <p className="text-xs opacity-60 lg:text-sm">Est. 2020 · Working with teams worldwide</p>
+              <p className="text-xs opacity-60 lg:text-sm">Est. 2020</p>
             </div>
 
             {/* live studio status */}

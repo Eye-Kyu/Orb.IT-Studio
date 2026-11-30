@@ -8,12 +8,12 @@ import JsonLd from "@/components/ui/json-ld";
 import { breadcrumbSchema, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Working With Us — Hiring a Nairobi Studio From Anywhere",
+  title: "Working With Us — How We Run Projects",
   description:
-    "How Studio Mizani works with teams abroad: time zones, weekly demos, ownership of code and design, contracts, payments in USD, EUR, GBP or KES, data protection and support.",
+    "How Studio Mizani runs projects: time zones, weekly demos, ownership of code and design, contracts, payments in USD, EUR, GBP or KES, data protection and support.",
   openGraph: {
     title: "Working With Us | Studio Mizani",
-    description: "Time zones, ownership, contracts, payments and support — how we work with teams worldwide.",
+    description: "Time zones, ownership, contracts, payments and support — how we run projects.",
     url: "https://studiomizani.com/working-with-us",
   },
   alternates: { canonical: "https://studiomizani.com/working-with-us" },
@@ -40,14 +40,13 @@ export default function WorkingWithUs() {
           Studio Mizani / Working with us
         </p>
         <h1 className="text-[clamp(3.5rem,12vw,150px)] leading-[0.9] tracking-tight" style={{ fontFamily: "borish" }}>
-          FROM NAIROBI.
+          HOW WE
           <br />
-          <span className="text-[var(--accent-text)]">FOR ANYWHERE.</span>
+          <span className="text-[var(--accent-text)]">WORK.</span>
         </h1>
         <p className="max-w-2xl mt-8 text-base lg:text-xl opacity-75 leading-relaxed">
-          Hiring a studio in another country should feel like hiring one down the road. Here&apos;s exactly how we
-          work with teams abroad — time zones, ownership, contracts, payments and support — so there are no
-          surprises.
+          Here&apos;s exactly how we work — time zones, ownership, contracts, payments and support — so there are
+          no surprises.
         </p>
         <div className="flex flex-wrap items-center gap-4 mt-10">
           <BookCall />

@@ -7,7 +7,7 @@ import type { CaseStudy } from "@/lib/work-data";
 export const SITE = {
   url: "https://studiomizani.com",
   name: "Studio Mizani",
-  tagline: "Design & Engineering Studio in Nairobi, for Teams Worldwide",
+  tagline: "Design & Engineering Studio in Nairobi",
   description:
     "Studio Mizani is a founder-led design and engineering studio based in Nairobi, Kenya, working with teams around the world. We design and build brands, websites, web apps and mobile apps.",
   email: "hello@studiomizani.com",
