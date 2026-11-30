@@ -375,6 +375,12 @@ export default function ContactForm() {
               </>
             )}
           </button>
+          <p className="mt-4 text-xs opacity-70 lg:text-sm">
+            We only use what you send to reply to you.{" "}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-[var(--accent-text)]">
+              Privacy &amp; cookies
+            </Link>
+          </p>
         </div>
       </form>
     </div>

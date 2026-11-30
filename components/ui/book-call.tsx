@@ -92,6 +92,7 @@ export default function BookCall({
       target="_blank"
       rel="noopener noreferrer"
       data-cursor-label="Book"
+      title={cal ? "Opens Cal.com to book a time" : undefined}
       onPointerEnter={load}
       onFocus={load}
       onClick={cal ? onClick : undefined}

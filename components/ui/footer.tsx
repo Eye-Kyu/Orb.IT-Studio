@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: "Insights", href: "/insights" },
   { label: "Now", href: "/now" },
   { label: "Contact", href: "/contact" },
+  { label: "Privacy & cookies", href: "/privacy" },
 ];
 
 const SOCIAL_LINKS = [
